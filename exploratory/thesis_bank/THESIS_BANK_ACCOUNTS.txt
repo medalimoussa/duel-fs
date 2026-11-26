@@ -1,0 +1,53 @@
+POST-HOC READING OF THE THESIS-BANK COMPARISON (exploratory; PLAN.md, record of 2026-11-26). No selector is run.
+J = mean modelled pair error of DUEL-F after k features of its stored list (Eq. of the pair error, accounts replayed);
+open = class pairs whose modelled error is above 1 %; test error = 100 - accuracy of the L1 1-NN on TEST at k.
+
+=== Outex-TC13: 680 training images, 68 classes (10 per class), 2278 class pairs
+   k features            1         2         5        10        20        40        60       120
+   J (%)               6.3       1.5      0.18     0.048      0.01    0.0011   0.00018   2.5e-06
+   open pairs          786       289        52        18         8         0         0         0
+   test error (%)    77.35     36.18      8.97      7.65      6.47      5.74      6.32      6.32
+   no pair open after 33 features
+   pairs of listed features with |correlation| >= 0.95 on TRAIN, among the first 40 / the first 120: DUEL-F 2 / 15; DUEL-H 2 / 15; trace-SFS 8 / 31; CSFS 0 / 0; Soft-CSFS 2 / 20
+
+=== NewBarkTex: 816 training images, 6 classes (136 per class), 15 class pairs
+   k features            1         2         5        10        20        40        60       120
+   J (%)                22        12       3.7       1.4      0.46      0.12     0.048    0.0073
+   open pairs           15        14        11         8         1         0         0         0
+   test error (%)    61.03     48.28     25.12     14.71     11.40     11.52     11.27     10.78
+   no pair open after 34 features
+   replay against tournament/ref_v1.py on the first 12 features: same list True, largest difference of an account 7.1e-15 (largest account 50.7)
+   pairs of listed features with |correlation| >= 0.95 on TRAIN, among the first 40 / the first 120: DUEL-F 3 / 26; DUEL-H 69 / 1857; trace-SFS 3 / 24; CSFS 0 / 0; Soft-CSFS 1 / 9
+
+=== NewBarkTex2: 204 training images, 6 classes (34 per class), 15 class pairs
+   k features            1         2         5        10        20        40        60       120
+   J (%)                17       7.7       2.6      0.64      0.12     0.012    0.0023   5.9e-05
+   open pairs           14        12         8         6         0         0         0         0
+   test error (%)    54.41     44.12     23.53     10.29      7.84      5.88      4.90      6.86
+   no pair open after 16 features
+   replay against tournament/ref_v1.py on the first 12 features: same list True, largest difference of an account 1.4e-14 (largest account 78.6)
+   pairs of listed features with |correlation| >= 0.95 on TRAIN, among the first 40 / the first 120: DUEL-F 0 / 12; DUEL-H 0 / 16; trace-SFS 1 / 18; CSFS 0 / 0; Soft-CSFS 1 / 7
+
+=== USPtex: 1146 training images, 191 classes (6 per class), 18145 class pairs
+   k features            1         2         5        10        20        40        60       120
+   J (%)               7.5       1.6     0.072    0.0033   7.6e-05   4.3e-07   7.9e-09   1.7e-12
+   open pairs         7632      3090       256        15         0         0         0         0
+   test error (%)    93.46     69.37     15.36      3.58      1.75      0.87      1.40      1.13
+   no pair open after 15 features
+   pairs of listed features with |correlation| >= 0.95 on TRAIN, among the first 40 / the first 120: DUEL-F 0 / 6; DUEL-H 0 / 6; trace-SFS 14 / 60; CSFS 0 / 0; Soft-CSFS 0 / 23
+
+=== STex: 3808 training images, 476 classes (8 per class), 113050 class pairs
+   k features            1         2         5        10        20        40        60       120
+   J (%)               9.3       2.3      0.13     0.011   0.00099   6.2e-05   9.4e-06   1.9e-07
+   open pairs        55090     24082      2991       252        23         0         0         0
+   test error (%)    97.19     83.90     26.10      8.61      6.59      4.81      5.28      5.12
+   no pair open after 39 features
+   pairs of listed features with |correlation| >= 0.95 on TRAIN, among the first 40 / the first 120: DUEL-F 0 / 4; DUEL-H 0 / 6; trace-SFS 16 / 59; CSFS 0 / 0; Soft-CSFS 0 / 11
+
+=== Parquet: 114 training images, 38 classes (3 per class), 703 class pairs
+   k features            1         2         5        10        20        40        60       120
+   J (%)               4.7       1.1      0.21     0.034     0.003   5.5e-05     3e-06   4.1e-09
+   open pairs          175        71        25         8         0         0         0         0
+   test error (%)    42.11     29.82     14.91     22.81     22.81     22.81     21.93     21.93
+   no pair open after 17 features
+   pairs of listed features with |correlation| >= 0.95 on TRAIN, among the first 40 / the first 120: DUEL-F 12 / 304; DUEL-H 12 / 304; trace-SFS 23 / 537; CSFS 0 / 0; Soft-CSFS 2 / 19

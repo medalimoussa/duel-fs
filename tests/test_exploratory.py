@@ -102,6 +102,35 @@ class TestExploratory(unittest.TestCase):
             for key in ("fixed", "b1", "t_test_l1"):
                 self.assertAlmostEqual(summary["mean"][key], float(np.mean([V[b]["rows"][s][key] for b in bundles])), places=9)
 
+    def test_the_same_order_in_the_registered_run(self):
+        """The registered part of THESIS_BANK_PAIRED.txt comes back from heldback/results: DUEL-H against the three
+        earlier selectors at the B1 size, dataset by dataset (a texture dataset is the mean of its three banks)."""
+        V = json.loads((EXPL / "thesis_bank" / "values_thesis_paired.json").read_text())["registered"]
+        res = REPO / "heldback" / "results"
+        numerical = ["gisette", "Prostate_GE", "SMK_CAN_187", "CLL_SUB_111", "GLA-BRA-180", "warpPIE10P", "Carcinom", "Yale", "COIL20", "ORL"]
+        texture = ["TC13", "NB", "STEX", "ALOT"]
+
+        def value(ds, s):
+            out = []
+            for bundle in ([ds] if ds in numerical else [f"{ds}_{b}" for b in ("classical", "lbp", "resnet")]):
+                vals = []
+                for f in sorted((res / bundle).glob(f"r*/{s}.npz")):
+                    z = np.load(f)
+                    k = min(duelfs.size_b1(z["cv"].astype(np.float64), int(z["nq"])), len(z["accT"]))
+                    vals.append(100 * float(z["accT"][k - 1]))
+                out.append(float(np.mean(vals)))
+            return float(np.mean(out))
+
+        for s in ("duel_h", "soft", "csfs", "trace"):
+            for ds in numerical + texture:
+                self.assertAlmostEqual(value(ds, s), V[ds][s]["mean"], places=9, msg=(ds, s))
+        lost = {s: [ds for ds in numerical + texture if value(ds, "duel_h") - value(ds, s) < -0.1] for s in ("soft", "csfs", "trace")}
+        self.assertEqual(lost["soft"], ["TC13", "STEX"])
+        self.assertEqual(lost["csfs"], ["SMK_CAN_187", "TC13", "STEX"])
+        self.assertEqual(lost["trace"], ["SMK_CAN_187", "TC13", "STEX"])
+        for s in lost:
+            self.assertEqual(V[f"wtl_{s}"]["lost"], lost[s])
+
 
 if __name__ == "__main__":
     unittest.main()

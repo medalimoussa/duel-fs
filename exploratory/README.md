@@ -65,6 +65,9 @@ CSFS, Soft-CSFS). No other selector was run on this bank.
 | `thesis_bank/THESIS_BANK_PAPER.txt` | The tables, dataset by dataset, and their summary. |
 | `thesis_bank/values_thesis_paper.json` | The same numbers and the curves. |
 | `thesis_bank/THESIS_BANK_REDUNDANCY.txt` | How redundant this bank is, next to the three banks of the registered run. |
+| `thesis_bank/THESIS_BANK_PAIRED.txt` | Paired tests on the test images at the B1 sizes, and the same selectors in the registered run. |
+| `thesis_bank/THESIS_BANK_ACCOUNTS.txt` | DUEL-F's accounts replayed along its lists, and the redundancy inside the five lists. |
+| `thesis_bank/HELDBACK_ACCOUNTS.txt` | The same replay on the 22 bundles of the registered run. |
 
 Two readings are given: the treatment of the registered run (L1 1-NN, mean over 5 to 60 features, size of rule B1),
 and the size rule of the authors' earlier work (the size with the highest accuracy of the Euclidean 1-NN in a
@@ -83,9 +86,24 @@ What it shows (means over the six datasets, test accuracy in %):
   below the best of the three others on NewBarkTex2 and Parquet.
 - **At a cross-validated size DUEL-H does not lead on this bank.** With rule B1 it is below Soft-CSFS on five datasets
   of six; with the size rule of the earlier work it is below CSFS and below Soft-CSFS on five datasets.
-- This bank is far more redundant than those of the registered run: on Outex-TC13, 96 % of its features belong to a
-  group of features correlated at 0.95 or more, against 14 % for the handcrafted bank and 1 % for the ResNet-50 bank.
-  Whether this explains the result was not tested.
+
+Reading this result (checks made afterwards, on the five stored rankings; no selector was run):
+
+- **Dataset by dataset, the difference is established on STex only.** With each list at its B1 size, a paired test on
+  the test images (exact McNemar test) separates DUEL-H from Soft-CSFS and from CSFS on STex (54 against 89 images
+  that only one of the two classifies correctly, p = 0.004; 44 against 92, p < 0.001) and on no other dataset
+  (p of 0.18 or more, and of 0.08 or more). The eighteen tests are not corrected for multiplicity.
+- **The registered run shows the same order on the same datasets.** Against Soft-CSFS, DUEL-H wins 12 of the 14
+  held-back datasets; its two losses are Outex-TC13 (82.84 against 83.09 %) and STex (90.58 against 91.27 %). This
+  bank repeats that order with another descriptor; it does not reverse a lead.
+- **Two explanations that the data do not support.** Redundancy: the bank is far more redundant than the registered
+  ones (on Outex-TC13, 96 % of its features belong to a group of features correlated at 0.95 or more, against 14 % for
+  the handcrafted bank and 1 % for the ResNet-50 bank), but the lists drawn from it are not: among the first 120
+  features of DUEL-F, 4 to 26 pairs are correlated that much on five datasets (Soft-CSFS: 7 to 23), and on STex 4
+  against 11 for Soft-CSFS. Early closing of DUEL's accounts: no class pair keeps a modelled error above 1 % after 15
+  to 39 features here, but the accounts close as early on 18 of the 22 bundles of the registered run, where DUEL-F's
+  lists still gain 0.6 point on average between 40 features and their end.
+- Why the CSFS family is ahead on STex is not established.
 
 The feature files themselves (about 1 GB) are not in the repository.
 
@@ -107,6 +125,7 @@ and to show how each number was obtained; they are not part of the package.
 | `thesis_bank/run_thesis.py`, `run_thesis.sh`, `run_sfs_csfs.sh` | Run the five selectors on them through the frozen runner. |
 | `thesis_bank/thesis_protocol.py` | The two readings; writes `THESIS_BANK_PAPER.txt` and the values. |
 | `thesis_bank/redundancy.py` | The redundancy measurements. |
+| `thesis_bank/paired_at_b1.py`, `accounts_replay.py`, `accounts_heldback.py` | The checks made afterwards (paired tests, replay of the accounts). |
 | `MANIFEST.sha256` | Checksums of the plan and of the scripts, written at each stage before the corresponding computations. |
 
 - `as_run/paper_ind/figures/src/hb.py` is the loader of the registered results that `board_x.py` imports.

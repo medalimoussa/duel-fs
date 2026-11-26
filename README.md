@@ -5,6 +5,12 @@ Code, protocol and results of the paper
 > **DUEL: multiclass feature selection for nearest-neighbour classifiers with one error account per class pair**
 > Mohamed Alimoussa and Amal El Kaid (manuscript in preparation).
 
+![Overview of DUEL: the training set, one error account per class pair, the credit given where pairs are confused, and the size chosen by the classifier](docs/overview.png)
+
+*Overview (Figure 1 of the paper), drawn on ISOLET, a development dataset of 26 spoken letters: after ten selected
+features, 265 of the 325 pairs of letters are settled and 60 are still confused, such as B-E, G-T and M-N; the next
+feature is credited for what it removes from those.*
+
 DUEL chooses the features that a nearest-neighbour classifier needs. It keeps one error account per pair of classes,
 so a new feature is credited where two classes are still confused. It comes in two versions:
 
