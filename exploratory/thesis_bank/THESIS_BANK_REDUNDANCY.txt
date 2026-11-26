@@ -1,0 +1,11 @@
+Redundancy on the TRAIN part (z-scored). dup = columns equal to an earlier column; groups = connected components of |rho| >= 0.95
+bank                                d  const    dup  groups  groups/d  largest  in groups of 2+
+Outex-TC13, thesis bank         19695     20   2211    1490     0.076     3638            95.6%
+NewBarkTex, thesis bank         19695     84   2195    2243     0.114     2025            92.8%
+NewBarkTex2, thesis bank        19695    179   2236    1199     0.061     1810            97.0%
+USPtex, thesis bank             19695     17   2136    1487     0.076     2275            96.2%
+STex, thesis bank               19695      0   2130    1620     0.082     1000            96.4%
+Parquet, thesis bank            19695    993   2254     468     0.025     9770            99.2%
+Outex-TC13, handcrafted bank    13011    553     98   11060     0.888      501            14.3%
+Outex-TC13, ResNet-50 bank       2048      0      0    2026     0.989       23             1.1%
+Outex-TC13, LBP bank              114      0      0      55     0.482       46            60.5%

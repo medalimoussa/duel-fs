@@ -1,0 +1,11 @@
+Development results of the added selectors (part A as test, L1 1-NN, mean over 5-60 features, %)
+selector    15 configurations  9 datasets
+ols                     72.50       74.63
+lassonet                71.21       73.86
+stg_l002                64.90       67.16
+stg_l01                 64.87       67.09
+stg_l05                 64.95       67.10
+stg_p002                64.95       67.03
+stg_p01                 69.50       72.96
+stg_p05                 71.90       74.82
+Reference (registered development table, 15 configurations): DUEL-F 76.88

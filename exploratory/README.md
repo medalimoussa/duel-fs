@@ -1,0 +1,126 @@
+# Exploratory analyses
+
+Everything in this folder was done **after the results of the held-back run were known**. None of it was part of
+the protocol, and none of it supports a claim of the paper. The protocol allows such additions only under the label
+"exploratory" (its section 8); this folder is that label.
+
+There are two parts.
+
+## 1. Additions to the held-back comparison
+
+Made on 2026-11-19 and 20, from a plan fixed before any of these computations touched the held-back data.
+
+| File | What it is |
+|---|---|
+| `BOARD_X.txt` | Every table of this part. |
+| `values_x.json` | The same numbers, for programs. |
+| `DEV_ADDED.txt`, `results/stg_choice.json` | Development results of the added selectors, and the choice of the STG setting made on them. |
+| `results/heldback/<bundle>/r<replicate>/<selector>.npz` | The lists and curves of the three added selectors (186 files, same fields as `../heldback/README.md`). |
+| `results/readouts/<bundle>/r<replicate>.npz` | The other classifiers, the random rankings and the all-features accuracy on each bundle and replicate (62 files). |
+| `results/dev/` | Results of the added selectors on the development datasets (464 files). |
+
+What was added, on the fourteen held-back datasets and with the treatment of the registered run:
+
+- **Three recent selectors**: OLS (the FastCan package), LassoNet and STG (stochastic gates). The STG setting was
+  chosen on the development data.
+- **Two reference points**: all features, and random rankings.
+- **Three other classifiers** on the saved rankings: the 1-NN with the Euclidean distance, the 5-NN with the L1
+  distance, and linear discriminant analysis.
+- **The stability** of the selected sets over the replicates.
+
+What it shows, in short (`BOARD_X.txt` has everything):
+
+- With few features (mean over 5 to 60), DUEL-F reaches 79.67 % against 76.03 for OLS, 75.53 for LassoNet and 73.13
+  for STG, and is above each of them on 13 or 14 of the 14 datasets.
+- At the size of rule B1, **LassoNet ties with DUEL-H**: 84.86 % against 84.92, with 7 datasets won, 2 tied and 5 lost
+  by DUEL-H (p = 0.75). STG (81.65) and OLS (81.53) are below.
+- All features give 80.67 %; DUEL-H is above on the 14 datasets.
+- Random rankings give 61.12 % with few features and 76.05 % at the B1 size.
+- Under the Euclidean 1-NN, DUEL-F and the Jeffries-Matusita selector with the pooled covariance remain the two
+  highest rows (78.73 and 78.75 %).
+
+## 2. DUEL on the descriptor bank of the authors' earlier work
+
+Reported in the supplement of the paper (section "The descriptor bank of our earlier work").
+
+The bank holds 19,695 features (Haralick features of reduced-size chromatic co-occurrence matrices and extended
+opponent-colour local binary patterns, in five colour spaces; Alimoussa et al., J. Imaging 2022). It exists for six
+sets of colour texture images:
+
+| Bundle | Dataset | Training / test images | Classes |
+|---|---|---|---|
+| `TC13_thesis` | Outex-TC13 | 680 / 680 | 68 |
+| `NB_thesis` | NewBarkTex | 816 / 816 | 6 |
+| `NB2_thesis` | NewBarkTex2 | 204 / 204 | 6 |
+| `USP_thesis` | USPtex | 1,146 / 1,146 | 191 |
+| `STEX_thesis` | STex | 3,808 / 3,808 | 476 |
+| `PARQUET_thesis` | Parquet | 114 / 114 | 38 |
+
+Five rankings were computed on each: DUEL-F, DUEL-H, and the three selectors of the authors' earlier line (trace-SFS,
+CSFS, Soft-CSFS). No other selector was run on this bank.
+
+| File | What it is |
+|---|---|
+| `thesis_bank/results/<bundle>/r0/<selector>.npz` | The 30 result files, same fields as in the held-back run. |
+| `thesis_bank/THESIS_BANK_PAPER.txt` | The tables, dataset by dataset, and their summary. |
+| `thesis_bank/values_thesis_paper.json` | The same numbers and the curves. |
+| `thesis_bank/THESIS_BANK_REDUNDANCY.txt` | How redundant this bank is, next to the three banks of the registered run. |
+
+Two readings are given: the treatment of the registered run (L1 1-NN, mean over 5 to 60 features, size of rule B1),
+and the size rule of the authors' earlier work (the size with the highest accuracy of the Euclidean 1-NN in a
+three-fold cross-validation repeated ten times, among the first 100 features). The second reading was fixed before it
+was computed.
+
+What it shows (means over the six datasets, test accuracy in %):
+
+| | DUEL-F | DUEL-H | trace-SFS | CSFS | Soft-CSFS |
+|---|---|---|---|---|---|
+| Mean over 5 to 60 features | **88.63** | 88.55 | 83.60 | 86.18 | 87.70 |
+| Size of rule B1 | 91.22 | 91.19 | 91.03 | 91.50 | **92.19** |
+| Size rule of the earlier work, L1 1-NN on the test part | 91.24 | 90.93 | 90.81 | **92.15** | 91.61 |
+
+- With few features DUEL-F is the highest of the five on the four datasets with at least 680 training images, and
+  below the best of the three others on NewBarkTex2 and Parquet.
+- **At a cross-validated size DUEL-H does not lead on this bank.** With rule B1 it is below Soft-CSFS on five datasets
+  of six; with the size rule of the earlier work it is below CSFS and below Soft-CSFS on five datasets.
+- This bank is far more redundant than those of the registered run: on Outex-TC13, 96 % of its features belong to a
+  group of features correlated at 0.95 or more, against 14 % for the handcrafted bank and 1 % for the ResNet-50 bank.
+  Whether this explains the result was not tested.
+
+The feature files themselves (about 1 GB) are not in the repository.
+
+## The code, as it ran
+
+`as_run/` holds the scripts exactly as they ran, in the folder layout of the authors' machine: they expect to sit in
+`paper_b_selection/exploratory/`, next to the folders of `../frozen/paper_b_selection/`. They are here to be read,
+and to show how each number was obtained; they are not part of the package.
+
+| File (under `as_run/exploratory/`) | What it does |
+|---|---|
+| `added.py` | The three added selectors, each wrapping its reference package. |
+| `run_added.py`, `run_all.sh` | Run them on the bundles, with the frozen treatment. |
+| `choose_stg.py`, `dev_added.py` | The development check and the choice of the STG setting. |
+| `readouts.py` | The other classifiers, the random rankings, all features, the stability. |
+| `board_x.py` | Builds `BOARD_X.txt` and `values_x.json` from the result files. |
+| `test_added.py`, `test_readouts.py` | Their tests. |
+| `thesis_bank/build_bundles.py` | Builds the six bundles from the feature files of the earlier work. |
+| `thesis_bank/run_thesis.py`, `run_thesis.sh`, `run_sfs_csfs.sh` | Run the five selectors on them through the frozen runner. |
+| `thesis_bank/thesis_protocol.py` | The two readings; writes `THESIS_BANK_PAPER.txt` and the values. |
+| `thesis_bank/redundancy.py` | The redundancy measurements. |
+| `MANIFEST.sha256` | Checksums of the plan and of the scripts, written at each stage before the corresponding computations. |
+
+- `as_run/paper_ind/figures/src/hb.py` is the loader of the registered results that `board_x.py` imports.
+- The added selectors need three packages that are not dependencies of `duelfs`: `fastcan` 0.5.0, `lassonet` 0.0.22
+  and `stg` 0.1.2. `as_run/exploratory/pkgs/lifelines/` is a two-file stand-in for a package that `stg` imports and
+  that these runs do not use.
+- `tests/test_exploratory.py` checks what can be checked without the data: the scripts carry the checksums of the
+  manifest, `board_x.py` gives the stored `BOARD_X.txt` again from the result files, and the first reading of the
+  thesis-bank tables comes back from its 30 result files.
+
+## What is not here
+
+- **The plan of part 1 and its dated record.** They are kept by the authors. The manifest holds the checksum of the
+  plan at each stage.
+- The feature files of the thesis bank, and the data bundles of the held-back run (`../docs/DATA.md`).
+- The logs of the runs.
+- The scripts that typeset the tables and figures of the paper.

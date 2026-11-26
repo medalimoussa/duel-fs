@@ -1,0 +1,361 @@
+{
+ "gisette": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/gisette/gisette.mat",
+  "sha256": "4fb4c481c63a1e42b3862c095eff77c5000c35633540c43420f4111cf0e93a53",
+  "shape": [
+   7000,
+   5000
+  ],
+  "classes": 2,
+  "class_sizes": [
+   3500,
+   3500
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "Prostate_GE": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/Prostate_GE/Prostate_GE.mat",
+  "sha256": "050b598534dbc662f23e30f39b41354b61d02ab8567837bcf9b1091c1c636ab4",
+  "shape": [
+   102,
+   5966
+  ],
+  "classes": 2,
+  "class_sizes": [
+   50,
+   52
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "SMK_CAN_187": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/SMK_CAN_187/SMK_CAN_187.mat",
+  "sha256": "96ff62a9dad001b4bb28a5c31f69e9c41fb1f42d02e4b39c31e4a57b46238aa7",
+  "shape": [
+   187,
+   19993
+  ],
+  "classes": 2,
+  "class_sizes": [
+   90,
+   97
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "CLL_SUB_111": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/CLL_SUB_111/CLL_SUB_111.mat",
+  "sha256": "2084fd7418479f70d8c3d9b46bd7e8525c6c1e46b78be7222e389b0c8cf9643f",
+  "shape": [
+   111,
+   11340
+  ],
+  "classes": 3,
+  "class_sizes": [
+   11,
+   49,
+   51
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "GLA-BRA-180": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/GLA-BRA-180/GLA-BRA-180.mat",
+  "sha256": "36aaa5c419efc6bd430f03a46afddf9ee5f8a9a7bd4b3111a228541eba8256ba",
+  "shape": [
+   180,
+   49151
+  ],
+  "classes": 4,
+  "class_sizes": [
+   23,
+   26,
+   81,
+   50
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "warpPIE10P": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/warpPIE10P/warpPIE10P.mat",
+  "sha256": "0d22b0e4fe224ea7347ae266370b6eb0d724d5fd0ad7da71261a58c24e08c3c2",
+  "shape": [
+   210,
+   2420
+  ],
+  "classes": 10,
+  "class_sizes": [
+   21,
+   21,
+   21,
+   21,
+   21,
+   21,
+   21,
+   21,
+   21,
+   21
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "Carcinom": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/Carcinom/Carcinom.mat",
+  "sha256": "d4858d40e0f49254fc92a5471eb90114da45742ed7108f6ba4feb468c9ab9c3a",
+  "shape": [
+   174,
+   9182
+  ],
+  "classes": 11,
+  "class_sizes": [
+   26,
+   8,
+   26,
+   23,
+   12,
+   11,
+   7,
+   27,
+   6,
+   14,
+   14
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "Yale": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/Yale/Yale.mat",
+  "sha256": "cccd29abd2c520dd5cc8ff7645b422c2bdadd59406a6b6a0239143d9d44afcf3",
+  "shape": [
+   165,
+   1024
+  ],
+  "classes": 15,
+  "class_sizes": [
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "COIL20": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/COIL20/COIL20.mat",
+  "sha256": "4595ebdda07f47b0eb014fcfaddc22b452f9aed9c1d9261a0d5bc336c1ee1344",
+  "shape": [
+   1440,
+   1024
+  ],
+  "classes": 20,
+  "class_sizes": [
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "ORL": {
+  "kind": "numerical",
+  "source": "paper_b_selection/heldback/raw/ORL/ORL.mat",
+  "sha256": "e257ec36002e48688ed7f3b9fda13f479f2fd98864fa0672d1353eda1912b189",
+  "shape": [
+   400,
+   1024
+  ],
+  "classes": 40,
+  "class_sizes": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "replicates": 5,
+  "split": "stratified 50/50, seed 100 + r",
+  "groups": null
+ },
+ "TC13": {
+  "kind": "texture",
+  "source": "paper_b_selection/results/bank/TC13.npz",
+  "sha256": "10ff0597cbc4fd55625de574a2c23a50efa48d84d37d487c8a581a999937f5ea",
+  "shapes": {
+   "classical": [
+    1360,
+    13011
+   ],
+   "lbp": [
+    1360,
+    114
+   ],
+   "resnet": [
+    1360,
+    2048
+   ]
+  },
+  "classes": 68,
+  "train": 680,
+  "test": 680,
+  "replicates": 1,
+  "split": "official",
+  "groups": null
+ },
+ "NB": {
+  "kind": "texture",
+  "source": "paper_b_selection/results/bank/NB.npz",
+  "sha256": "073e5444cc7e026acf4e8ee30f8423f4b1f52036010024a14ea2135e93072775",
+  "shapes": {
+   "classical": [
+    1632,
+    13011
+   ],
+   "lbp": [
+    1632,
+    114
+   ],
+   "resnet": [
+    1632,
+    2048
+   ]
+  },
+  "classes": 6,
+  "train": 816,
+  "test": 816,
+  "replicates": 1,
+  "split": "official",
+  "groups": "source image (4 tiles)"
+ },
+ "STEX": {
+  "kind": "texture",
+  "source": "paper_b_selection/results/bank/STEX.npz",
+  "sha256": "58763a4d59f54d4cb78ebfb538dac2bf95fd338606e0d6a5c600e664c1d51bc3",
+  "shapes": {
+   "classical": [
+    7616,
+    13011
+   ],
+   "lbp": [
+    7616,
+    114
+   ],
+   "resnet": [
+    7616,
+    2048
+   ]
+  },
+  "classes": 476,
+  "train": 3808,
+  "test": 3808,
+  "replicates": 1,
+  "split": "official",
+  "groups": null
+ },
+ "ALOT": {
+  "kind": "texture",
+  "source": "paper_b_selection/results/bank/ALOT.npz",
+  "sha256": "3bf96816c97e495483a191265227f5518a12ea34f3dfc7dc8a78a10e3d43ab55",
+  "shapes": {
+   "classical": [
+    25000,
+    13011
+   ],
+   "lbp": [
+    25000,
+    114
+   ],
+   "resnet": [
+    25000,
+    2048
+   ]
+  },
+  "classes": 250,
+  "train": 20000,
+  "test": 5000,
+  "replicates": 1,
+  "split": "official",
+  "groups": null
+ }
+}

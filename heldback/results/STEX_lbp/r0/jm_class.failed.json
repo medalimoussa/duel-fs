@@ -1,0 +1,1 @@
+{"kind": "not run", "reason": "memory rule of section 4: P x 120 x d x 4 bytes = 5.9 GB > 4 GB", "when": "2026-11-18 08:36:48", "device": "cuda"}

@@ -1,0 +1,326 @@
+Held-back run of Paper B (heldback/PROTOCOL.md): TEST accuracy of the L1 1-NN, %.
+
+1. FILTERS: mean accuracy at 5, 10, 20, 40, 60 features (reference DUEL-F)
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 116.3, p = 7.9e-17
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+jm_pool     14  79.72  79.67  +0.06  80.40   2.4   1.49      5/2/7   0.670
+duel_f      14  79.67  79.67  +0.00  79.89   2.4   1.63                nan
+jmi         14  77.94  79.67  -1.73  78.59   5.8   5.68      9/2/3   0.021
+mrmr        14  77.35  79.67  -2.31  78.13   6.9   6.67     13/0/1   0.005
+cmim        14  76.76  79.67  -2.91  77.45   7.5   8.63     12/1/1   0.003
+ncfs        14  76.11  79.67  -3.56  74.72   8.4  10.68     13/0/1   0.003
+csfs        14  75.99  79.67  -3.68  76.07   8.5  11.22     14/0/0   0.002
+trace       14  75.99  79.67  -3.68  75.77   8.8  11.29     13/1/0   0.003
+soft        14  75.65  79.67  -4.02  75.33   8.9  12.55     14/0/0   0.002
+hsic        14  75.58  79.67  -4.08  72.52   8.9  11.27     12/1/1   0.003
+rf          14  75.25  79.67  -4.42  73.04   9.4  13.12     13/0/1   0.003
+uwdfs       14  73.50  79.67  -6.16  71.67  11.8  17.62     14/0/0   0.002
+wdfs        14  72.51  79.67  -7.15  69.96  12.9  18.88     14/0/0   0.002
+multisurf   14  71.27  79.67  -8.40  68.43  12.2  34.32     14/0/0   0.002
+relieff     14  70.25  79.67  -9.42  68.46  13.5  22.64     14/0/0   0.002
+fisher      14  67.15  79.67 -12.51  63.50  14.7  44.79     13/0/1   0.003
+cat         14  66.83  79.67 -12.83  67.31  14.7  28.94     14/0/0   0.002
+l1lr        14  63.97  79.67 -15.70  61.44  13.3  37.41     12/1/1   0.003
+jm_class    11  77.99  79.41  -1.42  80.64   nan    nan     10/1/0   0.006
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+1.5. FILTERS at 5 features
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 104.9, p = 1.1e-14
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+jm_pool     14  69.02  68.28  +0.74  67.19   3.5   3.53      5/1/8   0.519
+duel_f      14  68.28  68.28  +0.00  66.33   3.7   4.30                nan
+mrmr        14  66.58  68.28  -1.70  62.94   7.1  10.40      9/0/5   0.476
+jmi         14  66.47  68.28  -1.81  60.99   5.6  12.98      8/1/5   0.652
+cmim        14  64.85  68.28  -3.43  58.89   8.0  13.71     10/0/4   0.067
+csfs        14  63.14  68.28  -5.14  62.00   7.4  23.60     12/0/2   0.027
+trace       14  63.12  68.28  -5.16  63.20   7.5  23.60     12/0/2   0.037
+soft        14  62.96  68.28  -5.33  62.55   7.6  24.04     12/0/2   0.064
+rf          14  61.91  68.28  -6.37  60.42   8.7  21.35     13/0/1   0.005
+hsic        14  59.88  68.28  -8.40  60.77   9.0  26.66     11/1/2   0.027
+ncfs        14  59.69  68.28  -8.59  55.73  11.6  23.48     14/0/0   0.002
+uwdfs       14  59.59  68.28  -8.69  58.24  10.7  22.85     13/0/1   0.007
+wdfs        14  57.57  68.28 -10.72  53.15  11.9  24.94     13/0/1   0.007
+multisurf   14  55.39  68.28 -12.90  56.14  12.0  57.36     14/0/0   0.002
+relieff     14  54.78  68.28 -13.50  53.42  14.0  32.10     13/1/0   0.002
+fisher      14  50.50  68.28 -17.79  51.12  13.8  77.06     13/0/1   0.005
+cat         14  47.83  68.28 -20.46  46.05  15.6  53.31     14/0/0   0.002
+l1lr        14  45.80  68.28 -22.48  42.45  13.4  60.00     12/0/2   0.017
+jm_class    11  71.44  71.28  +0.16  68.76   nan    nan      5/2/4   1.000
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+1.10. FILTERS at 10 features
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 108.7, p = 2.1e-15
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+jm_pool     14  78.47  78.29  +0.18  78.09   3.5   4.21      6/1/7   0.641
+duel_f      14  78.29  78.29  +0.00  77.76   3.4   3.96                nan
+jmi         14  76.64  78.29  -1.65  75.31   5.9   7.37     11/0/3   0.203
+mrmr        14  75.93  78.29  -2.37  75.88   6.7   8.77     11/1/2   0.016
+trace       14  75.51  78.29  -2.79  76.54   7.0   9.02     10/0/4   0.021
+csfs        14  75.25  78.29  -3.04  75.43   7.0   9.02     11/0/3   0.015
+cmim        14  74.67  78.29  -3.62  73.90   7.8  11.58     12/1/1   0.009
+soft        14  74.32  78.29  -3.97  76.45   9.0  10.44     13/1/0   0.004
+ncfs        14  73.16  78.29  -5.13  68.99   8.8  17.75     12/0/2   0.016
+rf          14  72.15  78.29  -6.14  70.07  10.2  16.85     13/0/1   0.015
+hsic        14  72.08  78.29  -6.22  67.73   9.9  19.39     13/0/1   0.016
+uwdfs       14  70.54  78.29  -7.75  67.53  10.3  26.97     13/0/1   0.004
+wdfs        14  69.51  78.29  -8.78  65.33  11.5  24.49     13/0/1   0.004
+relieff     14  66.05  78.29 -12.24  61.95  13.0  28.40     12/0/2   0.007
+multisurf   14  65.38  78.29 -12.91  63.66  12.5  61.56     13/0/1   0.004
+fisher      14  60.19  78.29 -18.10  58.41  14.6  76.36     13/0/1   0.004
+cat         14  59.61  78.29 -18.69  60.14  15.3  49.19     14/0/0   0.002
+l1lr        14  55.32  78.29 -22.98  56.37  14.5  64.78     13/0/1   0.004
+jm_class    11  76.10  78.00  -1.90  79.50   nan    nan      5/1/5   0.641
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+1.20. FILTERS at 20 features
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 120.8, p = 1.1e-17
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+duel_f      14  82.58  82.58  +0.00  86.55   2.7   2.11                nan
+jm_pool     14  82.53  82.58  -0.05  86.42   2.9   3.30      7/3/4   0.670
+jmi         14  80.96  82.58  -1.62  84.05   6.8   6.38     11/0/3   0.049
+cmim        14  80.27  82.58  -2.31  82.24   6.7  11.76     13/0/1   0.015
+ncfs        14  80.04  82.58  -2.55  82.93   7.4   8.48     11/1/2   0.032
+trace       14  79.89  82.58  -2.70  81.55   7.2  14.51     12/1/1   0.009
+csfs        14  79.82  82.58  -2.76  81.31   7.3  14.51     11/1/2   0.014
+soft        14  79.65  82.58  -2.93  81.56   7.4  15.69     12/0/2   0.008
+mrmr        14  79.49  82.58  -3.10  83.21   8.7  10.00     12/1/1   0.004
+hsic        14  79.27  82.58  -3.32  77.70   9.1  10.73     13/0/1   0.008
+rf          14  77.98  82.58  -4.60  78.54  10.4  15.06     13/0/1   0.004
+uwdfs       14  76.68  82.58  -5.90  77.67  12.0  21.12     14/0/0   0.002
+wdfs        14  75.47  82.58  -7.12  75.78  13.6  21.12     14/0/0   0.002
+multisurf   14  74.50  82.58  -8.08  74.69  12.2  32.78     13/1/0   0.002
+relieff     14  73.30  82.58  -9.28  70.88  12.9  23.90     12/1/1   0.004
+cat         14  70.35  82.58 -12.23  72.24  14.2  33.48     14/0/0   0.002
+fisher      14  68.57  82.58 -14.02  64.27  15.0  57.33     14/0/0   0.002
+l1lr        14  65.19  82.58 -17.40  61.76  14.5  53.53     13/1/0   0.002
+jm_class    11  79.22  81.35  -2.13  83.70   nan    nan      9/1/1   0.027
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+1.40. FILTERS at 40 features
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 99.4, p = 1.2e-13
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+jm_pool     14  84.32  84.28  +0.03  89.03   3.3   3.74      6/3/5   0.715
+duel_f      14  84.28  84.28  +0.00  89.44   3.1   3.51                nan
+ncfs        14  83.34  84.28  -0.94  88.74   6.2   5.53     10/0/4   0.312
+hsic        14  83.06  84.28  -1.22  85.40   6.9   5.20     11/0/3   0.312
+jmi         14  82.54  84.28  -1.75  87.02   7.6   8.07     11/1/2   0.066
+mrmr        14  81.97  84.28  -2.31  86.14   8.8   9.15     12/0/2   0.009
+cmim        14  81.90  84.28  -2.38  84.66   7.8   9.41     13/0/1   0.024
+rf          14  81.39  84.28  -2.89  82.97  10.2   9.44     12/0/2   0.010
+csfs        14  80.75  84.28  -3.54  83.76   8.8  17.65     12/0/2   0.009
+soft        14  80.68  84.28  -3.60  82.53   8.1  16.86     12/1/1   0.012
+trace       14  80.57  84.28  -3.72  83.56   9.0  18.04     12/1/1   0.009
+uwdfs       14  79.87  84.28  -4.41  83.16  11.7  13.48     13/0/1   0.005
+wdfs        14  79.74  84.28  -4.55  81.40  12.8  14.61     13/0/1   0.004
+multisurf   14  79.55  84.28  -4.73  83.08  12.1  13.22     13/0/1   0.004
+relieff     14  77.90  84.28  -6.38  80.05  13.4  17.00     14/0/0   0.002
+fisher      14  77.08  84.28  -7.21  79.23  15.0  19.55     14/0/0   0.002
+cat         14  76.93  84.28  -7.35  81.31  13.4  25.05     14/0/0   0.002
+l1lr        14  75.19  84.28  -9.10  72.74  12.9  33.95     12/1/1   0.007
+jm_class    11  81.38  82.88  -1.50  88.30   nan    nan      9/1/1   0.034
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+1.60. FILTERS at 60 features
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 85.2, p = 4.6e-11
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+duel_f      14  84.89  84.89  +0.00  90.35   3.1   6.60                nan
+ncfs        14  84.30  84.89  -0.60  89.72   5.1   4.47     10/0/4   0.241
+jm_pool     14  84.27  84.89  -0.63  89.83   4.4   5.74      8/3/3   0.205
+hsic        14  83.62  84.89  -1.27  87.35   7.2   5.93     10/2/2   0.066
+jmi         14  83.07  84.89  -1.82  88.49   8.7   8.72     12/0/2   0.019
+mrmr        14  82.80  84.89  -2.09  86.75   8.3  10.21     12/1/1   0.005
+rf          14  82.79  84.89  -2.10  86.13   8.7   8.51     13/0/1   0.004
+cmim        14  82.09  84.89  -2.80  84.74   8.5  10.53     12/0/2   0.034
+multisurf   14  81.51  84.89  -3.38  86.41  11.7  11.11     12/0/2   0.007
+csfs        14  81.00  84.89  -3.89  83.24  10.1  14.90     12/1/1   0.009
+trace       14  80.86  84.89  -4.03  83.12  10.2  14.90     11/2/1   0.017
+uwdfs       14  80.83  84.89  -4.06  84.75  12.4  10.44     14/0/0   0.002
+soft        14  80.64  84.89  -4.26  82.36   8.5  20.00      9/2/3   0.066
+wdfs        14  80.30  84.89  -4.60  82.55  13.6  13.03     14/0/0   0.002
+cat         14  79.46  84.89  -5.44  83.64  11.9  25.27     13/0/1   0.034
+fisher      14  79.44  84.89  -5.46  81.82  14.2  14.39     14/0/0   0.002
+relieff     14  79.20  84.89  -5.69  82.63  13.6  12.86     13/0/1   0.004
+l1lr        14  78.36  84.89  -6.53  75.78  10.9  29.32     12/0/2   0.017
+jm_class    11  81.79  83.54  -1.75  89.30   nan    nan     10/0/1   0.034
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+1.120. FILTERS at 120 features (all features where d < 120)
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 18 selectors: chi2 = 66.4, p = 8.8e-08
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm
+duel_f      14  84.98  84.98  +0.00  90.89   3.7   4.62                nan
+ncfs        14  84.87  84.98  -0.10  91.09   5.8   3.83      8/3/3   0.557
+jm_pool     14  84.82  84.98  -0.15  90.67   4.2   4.84      6/5/3   0.557
+rf          14  83.93  84.98  -1.04  88.08   7.1   5.39      9/0/5   0.271
+hsic        14  83.61  84.98  -1.36  88.86   9.1   4.04     13/0/1   0.040
+jmi         14  83.61  84.98  -1.37  89.44   9.1   5.61     11/0/3   0.148
+multisurf   14  83.49  84.98  -1.49  89.07  10.2   5.64     13/0/1   0.074
+mrmr        14  83.04  84.98  -1.93  87.73   9.8   6.81     11/0/3   0.074
+cmim        14  82.97  84.98  -2.01  86.30   8.6   8.89     10/2/2   0.116
+csfs        14  82.63  84.98  -2.35  86.68  11.1  11.43     11/1/2   0.086
+trace       14  82.57  84.98  -2.41  87.02  10.4  10.77     12/0/2   0.048
+cat         14  82.26  84.98  -2.72  88.13  11.1  14.29     13/0/1   0.032
+uwdfs       14  82.11  84.98  -2.87  87.30  12.1   8.89     14/0/0   0.002
+soft        14  81.95  84.98  -3.02  84.44  10.7  10.20     12/0/2   0.074
+wdfs        14  81.90  84.98  -3.08  84.27  12.5  11.69     14/0/0   0.002
+relieff     14  81.81  84.98  -3.17  87.21  13.1   8.25     14/0/0   0.002
+fisher      14  81.52  84.98  -3.45  87.52  13.3  12.98     13/1/0   0.022
+l1lr        14  81.35  84.98  -3.62  80.93   9.0  19.37     10/1/3   0.122
+jm_class    11  82.51  83.58  -1.07  89.30   nan    nan      7/2/2   0.492
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+2. HYBRIDS: accuracy at the size of rule B1 (reference DUEL-H; k = features kept)
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 22 selectors: chi2 = 80.7, p = 6.2e-09
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm     k
+duel_h      14  84.92  84.92  +0.00  90.99   4.7   4.40                nan 108.1
+duel_f      14  84.81  84.92  -0.11  91.00   5.1   5.27     2/11/1   0.753 108.1
+ncfs        14  84.74  84.92  -0.19  91.08   6.9   3.40      9/1/4   0.482  99.8
+jm_pool     14  84.70  84.92  -0.23  90.66   5.6   5.27      7/4/3   0.459 104.8
+rf          14  83.92  84.92  -1.00  88.08   9.8   5.17     10/1/3   0.346 110.0
+hsic        14  83.82  84.92  -1.11  88.79  10.3   4.44     11/0/3   0.118 103.2
+mrmr        14  83.56  84.92  -1.36  85.96   9.9   8.63     10/1/3   0.346 101.2
+jmi         14  83.34  84.92  -1.58  88.76  12.0   4.68     12/1/1   0.087 107.2
+multisurf   14  83.30  84.92  -1.63  89.07  12.4   6.81     12/0/2   0.073 109.8
+cmim        14  82.75  84.92  -2.18  86.18  10.7   9.56      9/2/3   0.196 103.7
+fast        14  82.41  84.92  -2.51  87.32  15.5   6.32     13/0/1   0.007 106.8
+csfs        14  82.29  84.92  -2.64  85.75  13.0  11.87     11/0/3   0.149  76.9
+trace       14  82.28  84.92  -2.64  86.37  12.2  14.73     11/0/3   0.118  82.1
+wrapper     14  82.20  84.92  -2.73  81.46  11.6  15.69     11/0/3   0.346 116.3
+fcbf        14  82.18  84.92  -2.74  87.61  12.7   8.13     12/1/1   0.038  71.9
+cat         14  82.04  84.92  -2.88  88.13  13.6  14.51     13/0/1   0.046 112.9
+wdfs        14  81.94  84.92  -2.98  84.27  14.5  11.24     13/0/1   0.015 105.4
+relieff     14  81.77  84.92  -3.15  87.21  15.6   8.33     14/0/0   0.003 112.1
+uwdfs       14  81.75  84.92  -3.17  86.65  14.8  10.00     14/0/0   0.003 103.6
+fisher      14  81.57  84.92  -3.35  87.52  16.1  14.39     14/0/0   0.003 106.8
+soft        14  81.54  84.92  -3.38  83.59  14.0  11.87     12/0/2   0.029  79.2
+l1lr        14  81.10  84.92  -3.82  80.85  12.1  19.37     11/1/2   0.087 115.7
+jm_class    11  82.18  83.46  -1.28  88.50   nan    nan      8/0/3   0.346  95.4
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+prediction: Spearman(number of classes, DUEL's lead over the median of the other 21 hybrids) = -0.29, one-sided p = 0.842
+dataset      classes   DUEL median   lead  best other
+gisette            2  96.17  95.05  +1.11  jm_pool 96.62
+Prostate_GE        2  91.76  90.98  +0.78  hsic 92.16
+SMK_CAN_187        2  63.19  62.77  +0.43  cat 65.96
+CLL_SUB_111        3  68.07  67.02  +1.05  jm_pool 70.18
+GLA-BRA-180        4  67.91  67.03  +0.88  ncfs 72.31
+warpPIE10P        10  98.00  94.73  +3.27  duel_f 98.00
+Carcinom          11  91.91  88.54  +3.37  ncfs 92.13
+Yale              15  68.00  65.33  +2.67  rf 69.11
+COIL20            20  99.78  99.44  +0.33  ncfs 99.83
+ORL               40  91.40  88.80  +2.60  duel_f 91.40
+TC13              68  82.84  82.25  +0.59  cmim 84.95
+NB                 6  81.90  78.96  +2.94  duel_f 82.03
+STEX             476  90.58  90.41  +0.18  soft 91.27
+ALOT             250  97.41  97.06  +0.35  duel_f 97.39
+
+3. SENSITIVITY: accuracy at the size of the highest CV accuracy (reference DUEL-H)
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+ran on some datasets only (left out of the Friedman test and the ranks): jm_class (11)
+Friedman test over the 14 datasets and 22 selectors: chi2 = 72.3, p = 1.5e-07
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm     k
+duel_h      14  84.09  84.09  +0.00  89.46   5.2   5.78                nan  61.0
+duel_f      14  83.92  84.09  -0.17  89.46   5.5   5.78     2/11/1   1.000  59.5
+hsic        14  83.80  84.09  -0.30  87.93   7.8   5.10      7/1/6   1.000  75.2
+jm_pool     14  83.74  84.09  -0.35  89.11   5.8   4.91      8/3/3   0.588  58.8
+rf          14  82.71  84.09  -1.38  86.73  11.6   7.66     10/1/3   0.338  74.4
+ncfs        14  82.70  84.09  -1.40  86.56  10.2   9.78     11/1/2   0.134  51.8
+jmi         14  82.39  84.09  -1.70  87.94  11.8   7.02     12/1/1   0.068  59.7
+multisurf   14  82.34  84.09  -1.75  89.19  12.6   5.05     11/1/2   0.154  79.7
+mrmr        14  82.29  84.09  -1.81  86.11  11.6   8.24     10/1/3   0.247  64.7
+trace       14  82.28  84.09  -1.81  84.40  10.8   8.24     10/1/3   0.149  47.5
+cmim        14  82.20  84.09  -1.89  85.25   9.8  10.18     10/1/3   0.247  64.0
+fcbf        14  82.07  84.09  -2.03  87.09  11.5   7.83     12/1/1   0.118  50.0
+csfs        14  82.05  84.09  -2.04  85.19  11.6   8.44     11/0/3   0.103  51.0
+fast        14  81.99  84.09  -2.11  86.97  14.2   5.80     12/0/2   0.034  73.1
+uwdfs       14  81.62  84.09  -2.47  86.32  14.1  10.44     12/2/0   0.034  68.5
+soft        14  81.47  84.09  -2.62  84.53  12.7   9.47     11/1/2   0.060  48.9
+cat         14  81.28  84.09  -2.81  87.41  12.2  13.68     11/1/2   0.060  87.8
+relieff     14  81.13  84.09  -2.96  85.77  14.9   8.42     12/0/2   0.049  85.5
+wdfs        14  81.04  84.09  -3.06  83.97  14.9   8.99     13/0/1   0.034  76.7
+fisher      14  81.02  84.09  -3.08  86.31  16.2  11.58     14/0/0   0.003  79.9
+l1lr        14  80.84  84.09  -3.25  80.34  11.2  19.26      9/1/4   0.338  90.9
+wrapper     14  79.74  84.09  -4.36  81.13  16.7  15.44     13/0/1   0.013  39.6
+jm_class    11  80.46  82.48  -2.02  87.80   nan    nan     10/1/0   0.034  46.3
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+4. SUBSET FILTERS at their own size, next to DUEL-H at its B1 size
+datasets (14): gisette, Prostate_GE, SMK_CAN_187, CLL_SUB_111, GLA-BRA-180, warpPIE10P, Carcinom, Yale, COIL20, ORL, TC13, NB, STEX, ALOT
+Friedman test over the 14 datasets and 3 selectors: chi2 = 15.4, p = 0.00045
+selector     n   mean   DUEL   diff median  rank  worst DUEL W/T/L  p Holm     k
+duel_h      14  84.92  84.92  +0.00  90.99   1.1   0.88                nan 108.1
+fast        14  82.25  84.92  -2.67  87.32   2.4   5.00     14/0/0   0.000 115.3
+fcbf        14  81.95  84.92  -2.97  87.56   2.4   7.89     11/1/2   0.002  74.8
+(n = datasets; mean, median = the selector on its datasets; DUEL = DUEL on the same datasets; diff = selector - DUEL; rank = mean rank, 1 = best; worst = largest shortfall from the best selector of the table; W/T/L = DUEL's wins / ties / losses)
+
+5. TEXTURE BANKS one by one: hybrids at the B1 size
+TC13_classical   DUEL  85.29  median of 21 others  83.97  best other cmim 89.85
+TC13_lbp         DUEL  78.82  median of 22 others  78.82  best other rf 80.44
+TC13_resnet      DUEL  84.41  median of 22 others  84.71  best other rf 86.47
+NB_classical     DUEL  90.56  median of 22 others  85.48  best other jm_pool 91.67
+NB_lbp           DUEL  69.36  median of 22 others  68.75  best other cat 69.85
+NB_resnet        DUEL  85.78  median of 22 others  82.84  best other duel_f 85.78
+STEX_classical   DUEL  94.51  median of 21 others  93.67  best other ncfs 96.19
+STEX_lbp         DUEL  80.17  median of 21 others  80.17  best other ncfs 80.44
+STEX_resnet      DUEL  97.06  median of 21 others  97.22  best other wrapper 97.82
+ALOT_classical   DUEL  99.42  median of 21 others  98.84  best other duel_f 99.42
+ALOT_lbp         DUEL  93.38  median of 22 others  93.26  best other rf 93.80
+ALOT_resnet      DUEL  99.42  median of 21 others  99.30  best other cmim 99.54
+
+6. RUN TIMES (seconds per bundle and replicate; the hybrid step is not included)
+selector    median s     max s  total h
+duel_f           0.7    2542.3     1.02
+fisher           0.0       0.9     0.00
+relieff          0.0    1984.3     0.69
+mrmr             3.0     327.9     0.22
+jmi              3.4     637.0     0.46
+cmim             3.9     639.6     0.48
+trace            0.1       5.7     0.01
+csfs             0.5      51.4     0.05
+soft             0.4      47.2     0.05
+jm_pool          0.3      96.5     0.05
+jm_class         0.3      54.9     0.03
+ncfs             0.2     970.7     0.47
+multisurf        0.0      66.6     0.04
+hsic             0.3     113.4     0.12
+rf               1.0     489.1     0.34
+l1lr             1.7     681.8     0.41
+fcbf             0.2     304.1     0.26
+fast             0.6     208.4     0.10
+cat              0.4     180.2     0.35
+wdfs             0.0       4.6     0.00
+uwdfs            0.0     308.1     0.12
+wrapper          4.0     527.8     0.56
+duel_h           2.4    2903.0     1.42
+
+7. FAILURES AND SELECTORS NOT RUN
+ALOT_classical r0 jm_class: not run: memory rule of section 4: P x 120 x d x 4 bytes = 194.4 GB > 4 GB
+ALOT_resnet r0 jm_class: not run: memory rule of section 4: P x 120 x d x 4 bytes = 30.6 GB > 4 GB
+STEX_classical r0 jm_class: not run: memory rule of section 4: P x 120 x d x 4 bytes = 706.0 GB > 4 GB
+STEX_lbp r0 jm_class: not run: memory rule of section 4: P x 120 x d x 4 bytes = 5.9 GB > 4 GB
+STEX_resnet r0 jm_class: not run: memory rule of section 4: P x 120 x d x 4 bytes = 111.1 GB > 4 GB
+TC13_classical r0 jm_class: not run: memory rule of section 4: P x 120 x d x 4 bytes = 14.2 GB > 4 GB
+
+8. RANKINGS SHORTER THAN K (evaluated with their whole list at the larger sizes)
+ALOT_lbp r0 csfs: 73 of 114
+ALOT_lbp r0 soft: 106 of 114
+NB_lbp r0 csfs: 81 of 114
+NB_lbp r0 soft: 108 of 114
+STEX_lbp r0 csfs: 94 of 114
+STEX_lbp r0 soft: 113 of 114
+TC13_lbp r0 csfs: 55 of 114
+TC13_lbp r0 soft: 91 of 114

@@ -1,0 +1,67 @@
+# Fixed on 2026-11-19 16:36:35 CET, before any computation of PLAN.md on the held-back data.
+# sha256 of the plan and of the code that runs it; pkgs/ holds the unmodified reference packages (versions in PLAN.md, section C).
+c6770f245e49e78fa4214adc0a2f5002408ad723af0cc3b5a6c58ded90b07fe5  PLAN.md
+e0fbd68855491a924bef34fc61b0123acb9d09c84052e7033e642e288b974b4f  added.py
+7a1bdf057208b61d0468aefeef984e92054d2b917e80382e120ce6dd5a73394c  run_added.py
+a95b3b9f8e498b2476779785e3993bb4d1164862b91c8229c915228c8c7c68f5  readouts.py
+554b40ffc4d69b290498a735f0f30ada7cbdecd2c53ae7d409ceee703f79481c  choose_stg.py
+6b3162567838f5928337ec08c1660ceef8b9c0ddbd208746bac77c5f1dc3e474  run_all.sh
+017edf27d48d9c8f5d1f4378dd53fcec4f863b385cf7cfa6692969f3b89f50b1  test_added.py
+32d2d8455eab7ded694f99b0780fb75abf35480e64c324d761873bdf2aebc1fc  test_readouts.py
+5ccf71345f11405c8403a363523c63de34af8d9a311fa020149dae3a92b155b5  pkgs/lifelines/__init__.py
+86f39dc5b58f96943271546d9055821980020a5e54064322c73ca8d881b78b75  pkgs/lifelines/utils.py
+# frozen modules imported read-only (unchanged since the registered run; compare with heldback/FINAL_MANIFEST.sha256):
+9e0684c1b3aa120ddd4a70bd74ae777d698e8f52ecf940605aa5f0270406009d  competitors/harness.py
+f443c910bae5305bb7b519ffb90be6494c130d2dfe7b2a57f48c949d93460578  competitors/zoo.py
+9215591a8be9316dc2ead8a4607873c3f69b5157bad2b78c1e2d5ad28de39e1a  tournament/duel.py
+f1210a1b6284c3471b34463ef23db050b28442b94dca76c7067b6e33cb60371d  tournament/stopping.py
+c64a92704f7823085edd9309d5176c2dd6cd6749c5f4b051941ecdf33b3c2ea2  tournament/tourney.py
+
+# Amendment of 2026-11-19 16:48 CET (PLAN.md, Record): STG per-feature candidates; no held-back computation existed (results/heldback absent).
+89933034f0f56083822c6f0a94a77666a231b6d93a24fa625c33e73c296639e5  PLAN.md
+2220a8f8a7723ab90a810f08dcdc88dfeb1211a0bda10166f682b789818fb4aa  added.py
+b554a70868d3fc33596c4cc551035ba62a5faad7dce13894109c88c5f587cbf4  choose_stg.py
+86a0d645476db9c9235aaaa06e87fac7d90ebf72a0cc2c65390c0358dcf74689  run_all.sh
+d382f0b5010c9d00b0f512d64fb0e32123ac08e9ac0e2d4b6f824e574b2d2618  test_added.py
+# unchanged since the first block: run_added.py readouts.py test_readouts.py
+7a1bdf057208b61d0468aefeef984e92054d2b917e80382e120ce6dd5a73394c  run_added.py
+a95b3b9f8e498b2476779785e3993bb4d1164862b91c8229c915228c8c7c68f5  readouts.py
+32d2d8455eab7ded694f99b0780fb75abf35480e64c324d761873bdf2aebc1fc  test_readouts.py
+
+# Restart after the suspend, 2026-11-19 21:06 CET (PLAN.md, Record): runner and launcher made robust to a GPU failure; no held-back computation existed.
+0cc1544bc3a3ae6999cab2091c39c16ebb4b9d7cce7d4c6fe2c25b7fcea2a311  PLAN.md
+9263c7441fa3c28cb26ec1680201f3036cf28e423fef3de51fc2c86e37a71af7  run_added.py
+6565490cc10724c645a9145b2c0eb248ddd8903e5b3710e42f9229905d7be21f  run_all.sh
+# unchanged: added.py choose_stg.py readouts.py test_added.py test_readouts.py
+2220a8f8a7723ab90a810f08dcdc88dfeb1211a0bda10166f682b789818fb4aa  added.py
+b554a70868d3fc33596c4cc551035ba62a5faad7dce13894109c88c5f587cbf4  choose_stg.py
+a95b3b9f8e498b2476779785e3993bb4d1164862b91c8229c915228c8c7c68f5  readouts.py
+d382f0b5010c9d00b0f512d64fb0e32123ac08e9ac0e2d4b6f824e574b2d2618  test_added.py
+32d2d8455eab7ded694f99b0780fb75abf35480e64c324d761873bdf2aebc1fc  test_readouts.py
+
+# Part C (thesis bank), 2026-11-19 21:14 CET (PLAN.md, Record): fixed before any selector ran on the thesis bundles.
+57346e9aa4f3d946e69d01781b5c360bb0abb6df5d929cc413e93909a7752b71  PLAN.md
+90eabad55fe7c632486402f0923720b64120a038c4922affc9b08232c5ac21c6  run_added.py
+1eb468472dc14af03ea417e1a68f17e76e45b19d82507c5eecc0a31b33292c61  readouts.py
+10a13b79c3ddb8b80c9bae5af299b98cb1679291237220addd7176a341dba0b5  thesis_bank/build_bundles.py
+1535c6768fb5755347cc773bce3394b01a9ef64721bb6818c9ad7dd9bc00acd8  thesis_bank/run_thesis.py
+120ba8369c98b197a413121ce739739e7304a243b858cbde8c608ffc43e2c3e2  thesis_bank/run_thesis.sh
+9a37562095fa1dd48346103d67741fd00d12c734813a201f020c21b119cf24c5  thesis_hb/PROTOCOL.md
+f8382bd9c9c3c0786a4da5726912bb95861d5e20a123e493324d06443c0be9da  thesis_bank/verify.log
+dd9e9a209e6f6004bbd6f7a10d33a76565a6562ba1cdf3c198135e1bf31fccde  thesis_hb/data/NB2_thesis.npz
+27cfca27947c61f47f14bc1a4e1e759df0eeaafc21cefbfc7c32b47e070510c9  thesis_hb/data/NB_thesis.npz
+c9268c586c18b86ea7ffe2bca53a2265efa09bb2a0d0dc24cc679f5839aaa1e3  thesis_hb/data/PARQUET_thesis.npz
+645ec9cfbea493f60a4376bbd104e2d90e20dc4b913da81f2c0caa15b261cf81  thesis_hb/data/STEX_thesis.npz
+e8809a943cd95dc78499ac0d1919b26c00977306f37caca52be241d4c0dbb80e  thesis_hb/data/TC13_thesis.npz
+80831e8eb61375a6b913a596758047df4084cbec3367204be25bc56700a91e83  thesis_hb/data/USP_thesis.npz
+
+# Part C reduced to DUEL only at the user's request, 2026-11-19 22:08 CET (PLAN.md, Record); nothing had run on the thesis bundles.
+c9bc4e94459c037a96f09055b70e49a8454fa57cc9ef21e9d5c6f76c10b92af1  PLAN.md
+52aa0bdec4b2a0285faecf6421ab24dd8891a70dc4d515a5199102a5da09c79b  thesis_bank/run_thesis.py
+4ca0a1488fa56879e8bd213758acb3caf12789f93fa752c43e1cef86306c4617  thesis_bank/duel_vs_thesis.py
+
+# SFS / CSFS on the thesis bundles at the user's request, 2026-11-19 22:21 CET (PLAN.md, Record).
+aa385289d96e874ffbae352c8074a58d5907b53130ff8abff10f8b423c06696a  PLAN.md
+cfac3f5d9530ec5b23f6fb732efd1168ea6bf7ed4cce55bc7addf0db13f6c4fa  thesis_bank/run_sfs_csfs.sh
+0f8da2d539657c6aaec8859832d7cb83904d20d9d7614d109ccc99fd7dfea32e  thesis_bank/check_thesis_selection.py
+28666f13d4b9b12b03d45b279252bbc2d8a08f5da58376f8326f62b4678466fe  thesis_bank/duel_vs_thesis.py

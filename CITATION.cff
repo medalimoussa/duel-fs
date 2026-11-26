@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below. It is not published yet; this file will be completed when it is."
+title: "duelfs: DUEL and the feature selectors it was compared with"
+type: software
+license: MIT
+authors:
+  - family-names: "Alimoussa"
+    given-names: "Mohamed"
+  - family-names: "El Kaid"
+    given-names: "Amal"
+preferred-citation:
+  type: unpublished
+  title: "DUEL: multiclass feature selection for nearest-neighbour classifiers with one error account per class pair"
+  authors:
+    - family-names: "Alimoussa"
+      given-names: "Mohamed"
+    - family-names: "El Kaid"
+      given-names: "Amal"
+  notes: "Manuscript in preparation."

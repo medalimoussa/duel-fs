@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duelfs"
+version = "0.1.0"
+description = "DUEL: feature selection for nearest-neighbour classifiers, with the selectors it was compared with"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{ name = "Mohamed Alimoussa" }, { name = "Amal El Kaid" }]
+keywords = ["feature selection", "nearest neighbour", "multiclass classification"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+]
+# Tested with the versions of requirements.txt only.
+dependencies = ["numpy", "scipy", "torch", "scikit-learn", "matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["duelfs*"]
