@@ -1,0 +1,95 @@
+PART I. A closer reading of the classifier readouts saved on 2026-11-20 (no new computation).
+Held-back data, 14 datasets; rankings of the registered filters and of the three added selectors; TEST accuracy (%).
+
+1. Mean over the 14 datasets at each size: DUEL-F, JM-pooled, and the best selector outside the JM family
+   L1 1-NN
+    size  DUEL-F  JM-pool  best other (which)         DUEL-F minus it  rank of DUEL-F
+       5   68.28    69.02       66.58 mRMR                      +1.70            2/21
+      10   78.29    78.47       76.64 JMI                       +1.65            2/21
+      20   82.58    82.53       80.96 JMI                       +1.62            1/21
+      40   84.28    84.32       83.34 NCFS                      +0.94            2/21
+      60   84.89    84.27       84.30 NCFS                      +0.60            1/21
+     120   84.98    84.82       84.87 NCFS                      +0.10            1/21
+
+   L2 1-NN
+    size  DUEL-F  JM-pool  best other (which)         DUEL-F minus it  rank of DUEL-F
+       5   67.94    68.61       66.10 JMI                       +1.83            2/21
+      10   77.51    77.67       75.63 JMI                       +1.89            2/21
+      20   81.75    81.37       79.89 JMI                       +1.85            1/21
+      40   83.17    82.98       82.33 LassoNet                  +0.85            1/21
+      60   83.27    83.10       83.35 LassoNet                  -0.08            2/21
+     120   83.72    83.67       84.62 LassoNet                  -0.90            2/21
+
+   L1 5-NN
+    size  DUEL-F  JM-pool  best other (which)         DUEL-F minus it  rank of DUEL-F
+       5   69.40    69.54       67.54 JMI                       +1.86            2/21
+      10   78.30    78.14       76.37 JMI                       +1.94            1/21
+      20   82.18    81.95       80.41 JMI                       +1.77            1/21
+      40   83.80    83.62       83.10 NCFS                      +0.69            1/21
+      60   83.83    83.79       83.53 NCFS                      +0.29            1/21
+     120   84.43    84.17       84.36 NCFS                      +0.07            1/21
+
+   LDA
+    size  DUEL-F  JM-pool  best other (which)         DUEL-F minus it  rank of DUEL-F
+       5   66.41    67.18       63.01 mRMR                      +3.40            2/21
+      10   76.41    76.65       73.98 OLS (FastCan)             +2.43            2/21
+      20   82.15    82.01       80.20 OLS (FastCan)             +1.95            1/21
+      40   85.42    85.16       83.63 OLS (FastCan)             +1.80            1/21
+      60   86.26    86.15       84.91 LassoNet                  +1.35            1/21
+     120   87.23    86.93       86.66 LassoNet                  +0.57            1/21
+
+2. Per dataset, mean over 5 to 60 features: DUEL-F, and the best selector outside the JM family (its name), per classifier
+   dataset         C                    L1 1-NN                    L2 1-NN                    L1 5-NN                        LDA
+   GISETTE         2   92.7 |   92.4 Soft-CSFS    92.7 |   92.4 CSFS         93.8 |   93.5 Soft-CSFS    92.0 |   93.3 CSFS      
+   Prostate-GE     2   90.5 |   91.5 NCFS         88.3 |   90.6 HSIC Lasso   91.3 |   92.9 JMI          91.4 |   93.3 JMI       
+   SMK-CAN-187     2   65.7 |   64.6 CAT score    65.5 |   64.8 LassoNet     67.7 |   67.0 Soft-CSFS    68.4 |   68.0 CAT score 
+   CLL-SUB-111     3   69.1 |   69.1 L1 logisti   68.6 |   70.0 MultiSURF    68.6 |   72.6 L1 logisti   72.2 |   73.3 L1 logisti
+   GLA-BRA-180     4   64.7 |   66.4 JMI          63.6 |   66.4 JMI          67.5 |   69.2 HSIC Lasso   66.2 |   68.0 HSIC Lasso
+   warpPIE10P     10   93.5 |   93.3 CMIM         92.7 |   92.3 CMIM         88.8 |   88.7 NCFS         90.3 |   90.8 CSFS      
+   Carcinom       11   83.1 |   80.9 mRMR         83.2 |   79.9 mRMR         82.6 |   80.1 JMI          85.7 |   82.0 HSIC Lasso
+   Yale           15   60.5 |   58.4 mRMR         55.8 |   54.1 trace-SFS    60.8 |   59.7 mRMR         62.0 |   61.8 trace-SFS 
+   COIL20         20   96.3 |   95.8 mRMR         95.7 |   94.8 mRMR         94.1 |   92.6 mRMR         87.5 |   84.7 STG       
+   ORL            40   81.3 |   81.4 trace-SFS    79.5 |   79.2 Soft-CSFS    76.1 |   75.0 Soft-CSFS    81.1 |   80.8 Soft-CSFS 
+   Outex-TC13     68   77.1 |   78.1 mRMR         76.7 |   78.1 mRMR         77.2 |   78.1 mRMR         78.2 |   79.9 mRMR      
+   NewBarkTex      6   76.0 |   75.9 Soft-CSFS    76.4 |   76.2 CSFS         80.2 |   79.3 CSFS         80.4 |   80.7 CSFS      
+   STex          476   78.5 |   78.5 CMIM         77.9 |   78.3 JMI          77.7 |   77.5 CMIM         78.9 |   77.7 JMI       
+   ALOT          250   86.2 |   86.2 JMI          85.6 |   85.6 JMI          86.6 |   86.1 mRMR         76.2 |   73.6 mRMR      
+   DUEL-F at least as high as every selector outside the JM family: L1 1-NN 10/14, L2 1-NN 9/14, L1 5-NN 10/14, LDA 7/14
+   DUEL-F within 1 point of the best of them:                        L1 1-NN 12/14, L2 1-NN 10/14, L1 5-NN 11/14, LDA 9/14
+
+3. The four classifiers on DUEL-F's features (mean over the 14 datasets, and per dataset at 60 features)
+    size  L1 1-NN  L2 1-NN  L1 5-NN      LDA
+       5    68.28    67.94    69.40    66.41
+      10    78.29    77.51    78.30    76.41
+      20    82.58    81.75    82.18    82.15
+      40    84.28    83.17    83.80    85.42
+      60    84.89    83.27    83.83    86.26
+     120    84.98    83.72    84.43    87.23
+   at 60 features     L1 1-NN  L2 1-NN  L1 5-NN      LDA   best
+   GISETTE         2    95.63    95.66    95.82    96.11   LDA
+   Prostate-GE     2    93.33    88.24    92.55    92.55   L1 1-NN
+   SMK-CAN-187     2    62.55    63.62    65.96    68.09   LDA
+   CLL-SUB-111     3    70.18    69.12    69.82    76.14   LDA
+   GLA-BRA-180     4    68.35    63.96    67.91    67.25   L1 1-NN
+   warpPIE10P     10    97.82    96.91    93.64    98.73   LDA
+   Carcinom       11    91.01    91.69    88.99    92.13   LDA
+   Yale           15    67.78    61.78    66.89    73.11   LDA
+   COIL20         20    99.75    99.06    98.14    95.94   L1 1-NN
+   ORL            40    90.80    89.20    83.40    93.60   LDA
+   Outex-TC13     68    82.35    80.20    82.06    84.85   LDA
+   NewBarkTex      6    81.74    81.05    84.07    85.66   LDA
+   STex          476    89.90    88.51    88.03    92.24   LDA
+   ALOT          250    97.29    96.75    96.29    91.19   L1 1-NN
+   best classifier at 60 features, number of datasets: L1 1-NN 4, L2 1-NN 0, L1 5-NN 0, LDA 10
+
+4. Order of the 21 selectors (means over 5-60 features and 14 datasets): Spearman correlation between classifiers
+   L1 1-NN vs L2 1-NN: 0.973
+   L1 1-NN vs L1 5-NN: 0.988
+   L1 1-NN vs LDA: 0.899
+   L2 1-NN vs L1 5-NN: 0.960
+   L2 1-NN vs LDA: 0.914
+   L1 5-NN vs LDA: 0.891
+
+5. LDA minus L1 1-NN, same features (mean over 5-60 features and the 14 datasets), per selector
+   RF importance -2.51; JMI -1.82; ReliefF -1.47; mRMR -1.20; NCFS -1.17; MultiSURF -0.92; HSIC Lasso -0.90; CMIM -0.65; LassoNet -0.50; CAT score -0.37; DUEL-F -0.34; JM-pooled -0.29; Fisher score -0.02; L1 logistic +0.16; UWDFS +0.30; WDFS +0.31; trace-SFS +0.48; CSFS +0.50; STG +0.56; Soft-CSFS +0.80; OLS (FastCan) +0.92
+

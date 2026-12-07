@@ -1,0 +1,377 @@
+CLASSIFIER STUDY of 2026-11-27 (exploratory; PLAN.md, Record). Held-back data, saved rankings, no selector run.
+Datasets with every run finished: 14 of 14.
+Classifiers: L1 1-NN = the registered curves; nearest class mean, Gaussian naive Bayes, LDA (Ledoit-Wolf) = clf.py,
+scikit-learn defaults. 'Random' = mean of the first 5 random rankings of part A2.
+
+1. FILTER VIEW: mean TEST accuracy over 5, 10, 20, 40, 60 features; DUEL-F against each (Holm over the table)
+
+1.1 L1 1-NN
+Friedman over the 22 selectors that ran on every dataset: chi2 = 151.4, p = 9.5e-22
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+JM-pooled          14  79.72  +0.06   2.4   1.49  5/2/7    0.670   0.670
+DUEL-F             14  79.67  +0.00   2.5   1.63  0/14/0        -
+JM-class           11  77.99  -1.42     -      - 10/1/0    0.006   0.002
+JMI                14  77.94  -1.73   6.6   5.68  9/2/3    0.021   0.011
+mRMR               14  77.35  -2.31   7.7   6.67 13/0/1    0.005   0.001
+CMIM               14  76.76  -2.91   8.7   8.63 12/1/1    0.003   0.001
+NCFS               14  76.11  -3.56   9.6  10.68 13/0/1    0.003   0.000
+OLS (FastCan)      14  76.03  -3.64   9.4  10.75 13/1/0    0.003   0.000
+CSFS               14  75.99  -3.68   9.5  11.22 14/0/0    0.003   0.000
+trace-SFS          14  75.99  -3.68  10.0  11.29 13/1/0    0.003   0.000
+Soft-CSFS          14  75.65  -4.02  10.4  12.55 14/0/0    0.003   0.000
+HSIC Lasso         14  75.58  -4.08  10.1  11.27 12/1/1    0.003   0.000
+LassoNet           14  75.53  -4.13  10.5   9.66 14/0/0    0.003   0.000
+RF importance      14  75.25  -4.42  11.1  13.12 13/0/1    0.003   0.000
+UWDFS              14  73.50  -6.16  13.8  17.62 14/0/0    0.003   0.000
+STG                14  73.13  -6.54  13.6  15.12 14/0/0    0.003   0.000
+WDFS               14  72.51  -7.15  14.9  18.88 14/0/0    0.003   0.000
+MultiSURF          14  71.27  -8.40  14.6  34.32 14/0/0    0.003   0.000
+ReliefF            14  70.25  -9.42  16.1  22.64 14/0/0    0.003   0.000
+Fisher score       14  67.15 -12.51  17.4  44.79 13/0/1    0.003   0.000
+CAT score          14  66.83 -12.83  17.3  28.94 14/0/0    0.003   0.000
+L1 logistic        14  63.97 -15.70  16.1  37.41 12/1/1    0.003   0.000
+Random ranking     14  61.22 -18.45  20.7  35.68 14/0/0    0.003   0.000
+
+1.2 nearest class mean
+Friedman over the 22 selectors that ran on every dataset: chi2 = 139.9, p = 1.4e-19
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+JM-pooled          14  75.91  +0.28   2.5   1.89  6/1/7    0.268   0.268
+DUEL-F             14  75.63  +0.00   3.2   2.24  0/14/0        -
+JM-class           11  75.06  -1.67     -      -  9/0/2    0.015   0.005
+mRMR               14  72.33  -3.31   7.9  11.09 12/0/2    0.012   0.002
+JMI                14  71.98  -3.65   8.6  10.44 11/0/3    0.012   0.002
+CMIM               14  71.76  -3.88   8.8   8.40 12/1/1    0.008   0.001
+Soft-CSFS          14  71.50  -4.13   9.5   9.78 14/0/0    0.003   0.000
+CSFS               14  71.34  -4.29   9.1  11.61 13/1/0    0.003   0.000
+OLS (FastCan)      14  71.29  -4.35   9.7  12.39 14/0/0    0.003   0.000
+trace-SFS          14  70.98  -4.65   9.9  12.63 14/0/0    0.003   0.000
+HSIC Lasso         14  70.77  -4.86   8.9  11.90 11/0/3    0.012   0.002
+NCFS               14  70.69  -4.94  10.2  11.60 14/0/0    0.003   0.000
+LassoNet           14  70.69  -4.95   9.4  12.68 11/1/2    0.012   0.002
+UWDFS              14  68.43  -7.20  13.5  18.11 13/0/1    0.003   0.000
+STG                14  68.22  -7.41  12.7  18.33 14/0/0    0.003   0.000
+RF importance      14  68.19  -7.45  12.9  18.91 13/0/1    0.004   0.000
+WDFS               14  66.09  -9.55  15.5  29.85 13/0/1    0.003   0.000
+MultiSURF          14  65.00 -10.63  14.3  34.21 12/0/2    0.010   0.001
+ReliefF            14  62.53 -13.11  16.6  34.25 13/0/1    0.003   0.000
+Fisher score       14  61.34 -14.29  17.3  41.04 13/0/1    0.003   0.000
+CAT score          14  61.23 -14.40  17.1  32.28 14/0/0    0.003   0.000
+L1 logistic        14  60.10 -15.53  14.9  35.01 10/1/3    0.015   0.006
+Random ranking     14  56.44 -19.19  20.4  36.81 14/0/0    0.003   0.000
+
+1.3 naive Bayes
+Friedman over the 22 selectors that ran on every dataset: chi2 = 122.1, p = 2.9e-16
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+JM-pooled          14  72.62  +0.19   4.8  10.25  3/1/10   1.000   0.422
+DUEL-F             14  72.43  +0.00   5.4  10.38  0/14/0        -
+JMI                14  72.25  -0.18   6.9   7.16  9/0/5    1.000   0.626
+CMIM               14  72.14  -0.29   7.2  10.04  9/0/5    1.000   0.463
+mRMR               14  71.13  -1.30   7.2  18.90  8/0/6    1.000   0.391
+JM-class           11  70.72  -1.95     -      -  8/0/3    0.737   0.147
+HSIC Lasso         14  70.26  -2.18   8.9  10.20 10/0/4    0.543   0.091
+CSFS               14  69.74  -2.69   9.6  12.31 12/0/2    0.040   0.003
+Soft-CSFS          14  69.54  -2.90  10.8  14.67 12/0/2    0.015   0.001
+LassoNet           14  69.35  -3.08   9.4  15.32 10/0/4    0.266   0.030
+OLS (FastCan)      14  69.31  -3.12  10.9  14.02 12/0/2    0.012   0.001
+trace-SFS          14  69.28  -3.16  11.2  13.10 12/0/2    0.018   0.001
+UWDFS              14  69.06  -3.37  11.5  10.95 12/0/2    0.166   0.017
+NCFS               14  69.02  -3.41  11.6  10.47 11/3/0    0.003   0.000
+RF importance      14  68.77  -3.66  10.8  14.25  9/0/5    0.266   0.030
+STG                14  66.92  -5.51  12.6  18.43 12/1/1    0.015   0.001
+WDFS               14  66.68  -5.75  13.4  21.56 11/0/3    0.094   0.009
+MultiSURF          14  64.39  -8.04  13.0  38.40 11/0/3    0.266   0.030
+ReliefF            14  61.53 -10.90  17.0  32.67 13/0/1    0.012   0.001
+Fisher score       14  60.82 -11.61  16.2  46.88 13/0/1    0.018   0.001
+L1 logistic        14  59.11 -13.33  15.2  37.78 11/0/3    0.081   0.007
+CAT score          14  58.38 -14.05  18.6  35.26 14/0/0    0.003   0.000
+Random ranking     14  54.47 -17.96  20.8  34.15 14/0/0    0.003   0.000
+
+1.4 LDA
+Friedman over the 22 selectors that ran on every dataset: chi2 = 126.3, p = 5e-17
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+JM-pooled          14  79.43  +0.10   3.4   1.96  5/2/7    0.715   0.715
+DUEL-F             14  79.33  +0.00   3.8   1.88  0/14/0        -
+JM-class           11  79.14  -0.62     -      -  8/0/3    0.350   0.175
+OLS (FastCan)      14  76.94  -2.38   7.6   6.53 12/0/2    0.020   0.007
+CSFS               14  76.49  -2.84   9.1   6.81 11/0/3    0.012   0.002
+trace-SFS          14  76.47  -2.86   9.4   7.23 13/0/1    0.012   0.001
+Soft-CSFS          14  76.45  -2.88   9.2   7.22 13/0/1    0.012   0.001
+mRMR               14  76.15  -3.18   9.5   8.42 12/0/2    0.009   0.001
+JMI                14  76.11  -3.22   8.2   8.63 11/0/3    0.012   0.003
+CMIM               14  76.10  -3.22   9.0   8.70 13/1/0    0.005   0.000
+LassoNet           14  75.03  -4.30  10.0  13.63 12/0/2    0.009   0.001
+NCFS               14  74.94  -4.39  10.8  10.35 13/0/1    0.006   0.000
+HSIC Lasso         14  74.69  -4.64   9.9  10.84 12/0/2    0.012   0.001
+UWDFS              14  73.81  -5.52  12.8  13.17 13/0/1    0.006   0.000
+STG                14  73.68  -5.64  12.2  15.08 14/0/0    0.003   0.000
+WDFS               14  72.82  -6.50  13.9  13.89 12/1/1    0.009   0.001
+RF importance      14  72.74  -6.59  13.1  17.64 12/0/2    0.009   0.001
+MultiSURF          14  70.34  -8.99  14.6  33.62 11/0/3    0.012   0.002
+ReliefF            14  68.78 -10.55  16.4  32.13 13/0/1    0.006   0.000
+Fisher score       14  67.13 -12.20  17.1  41.84 13/0/1    0.005   0.000
+CAT score          14  66.46 -12.87  17.0  31.19 14/0/0    0.003   0.000
+L1 logistic        14  64.13 -15.19  15.7  35.98 11/0/3    0.012   0.002
+Random ranking     14  63.59 -15.74  20.2  27.64 14/0/0    0.003   0.000
+
+2. HYBRID VIEW: the classifier itself chooses the size of each ranking (rule B1 on its cross-validated accuracy);
+   TEST accuracy at that size. Reference row: DUEL-F's ranking. 'DUEL-H' = the saved list of DUEL-H, whose pair
+   starts were arbitrated by the L1 1-NN. For the L1 1-NN this is the registered hybrid table with DUEL-F as reference.
+
+2.1 L1 1-NN
+Friedman over the 26 selectors that ran on every dataset: chi2 = 120.5, p = 1.8e-14
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+DUEL-H             14  84.92  +0.11   5.4   4.40  1/11/2    1.000   0.753
+LassoNet           14  84.86  +0.04   6.0   4.40  7/2/5    1.000   0.952
+DUEL-F             14  84.81  +0.00   5.8   5.27  0/14/0        -
+NCFS               14  84.74  -0.08   8.0   3.40  8/1/5    1.000   0.326
+JM-pooled          14  84.70  -0.12   6.2   5.27  5/5/4    1.000   0.463
+RF importance      14  83.92  -0.89  11.1   5.17 10/1/3    0.634   0.091
+HSIC Lasso         14  83.82  -1.00  11.6   4.44 11/0/3    0.353   0.035
+mRMR               14  83.56  -1.25  11.4   8.63 10/1/3    0.628   0.078
+JMI                14  83.34  -1.47  13.6   4.68 12/1/1    0.140   0.011
+MultiSURF          14  83.30  -1.52  14.2   6.81 11/0/3    0.128   0.009
+CMIM               14  82.75  -2.07  11.9   9.56  9/2/3    0.353   0.035
+FAST               14  82.41  -2.40  17.4   6.32 13/0/1    0.019   0.001
+CSFS               14  82.29  -2.53  14.6  11.87 11/0/3    0.199   0.017
+trace-SFS          14  82.28  -2.53  13.7  14.73 11/0/3    0.128   0.009
+Wrapper (L1 1-NN)  14  82.20  -2.62  13.1  15.69 11/0/3    0.634   0.091
+JM-class           11  82.18  -1.14     -      -  7/1/3    0.654   0.131
+FCBF               14  82.18  -2.63  14.2   8.13 11/1/2    0.051   0.003
+CAT score          14  82.04  -2.77  15.5  14.51 13/0/1    0.084   0.005
+WDFS               14  81.94  -2.87  16.5  11.24 13/0/1    0.019   0.001
+ReliefF            14  81.77  -3.04  17.9   8.33 13/0/1    0.008   0.000
+UWDFS              14  81.75  -3.06  16.7  10.00 14/0/0    0.003   0.000
+STG                14  81.65  -3.16  17.4  10.22 12/1/1    0.032   0.002
+Fisher score       14  81.57  -3.24  18.3  14.39 14/0/0    0.003   0.000
+Soft-CSFS          14  81.54  -3.27  16.1  11.87 12/0/2    0.032   0.002
+OLS (FastCan)      14  81.53  -3.29  16.2  11.46 12/0/2    0.024   0.001
+L1 logistic        14  81.10  -3.71  14.1  19.37 10/1/3    0.199   0.017
+Random ranking     14  76.19  -8.62  23.9  21.90 14/0/0    0.003   0.000
+
+   mean number of features kept: DUEL-H 108, LassoNet 106, DUEL-F 108, NCFS 100, JM-pooled 105, RF importance 110
+
+2.2 nearest class mean
+Friedman over the 26 selectors that ran on every dataset: chi2 = 138.6, p = 1e-17
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+DUEL-F             14  82.03  +0.00   3.9   4.43  0/14/0        -
+DUEL-H             14  81.92  -0.11   4.5   4.25  3/10/1    0.346   0.249
+JM-pooled          14  81.62  -0.41   5.6   3.08  8/3/3    0.346   0.173
+LassoNet           14  80.57  -1.46   8.0   7.72 11/0/3    0.148   0.049
+NCFS               14  80.07  -1.96   9.2   9.82 11/0/3    0.040   0.007
+HSIC Lasso         14  79.82  -2.21   9.2   9.12 10/0/4    0.054   0.013
+FCBF               14  79.49  -2.54  11.7  10.53 12/0/2    0.017   0.002
+JM-class           11  79.33  -2.86     -      - 10/0/1    0.039   0.005
+CMIM               14  79.20  -2.83   9.9   8.63 12/0/2    0.039   0.005
+CSFS               14  78.56  -3.47  13.7   8.00 13/0/1    0.005   0.000
+mRMR               14  78.49  -3.54  13.8  10.36 14/0/0    0.003   0.000
+Soft-CSFS          14  78.48  -3.55  12.5  11.82 13/0/1    0.009   0.001
+RF importance      14  78.27  -3.76  13.5   9.82 13/0/1    0.009   0.001
+JMI                14  77.96  -4.07  14.5  12.18 13/0/1    0.005   0.000
+trace-SFS          14  77.78  -4.25  15.1  12.55 13/0/1    0.005   0.000
+L1 logistic        14  77.65  -4.38  11.8  17.29 11/0/3    0.040   0.007
+CAT score          14  77.53  -4.50  14.4  13.19 11/0/3    0.017   0.002
+OLS (FastCan)      14  77.20  -4.83  15.9  12.55 13/0/1    0.005   0.000
+UWDFS              14  77.00  -5.03  16.1  14.36 13/0/1    0.006   0.000
+MultiSURF          14  76.64  -5.39  15.6  19.27 14/0/0    0.003   0.000
+Wrapper (L1 1-NN)  14  76.31  -5.72  16.6  19.22 13/0/1    0.009   0.001
+STG                14  76.07  -5.96  16.1  15.70 13/0/1    0.009   0.001
+WDFS               14  75.43  -6.60  18.3  27.45 13/0/1    0.005   0.000
+FAST               14  74.77  -7.26  19.8  20.06 13/0/1    0.005   0.000
+Fisher score       14  74.53  -7.50  19.6  26.67 14/0/0    0.003   0.000
+ReliefF            14  73.35  -8.68  19.0  23.92 13/1/0    0.016   0.001
+Random ranking     14  71.13 -10.90  22.9  35.09 14/0/0    0.003   0.000
+
+   mean number of features kept: DUEL-F 98, DUEL-H 97, JM-pooled 102, LassoNet 107, NCFS 101, HSIC Lasso 100
+
+2.3 naive Bayes
+Friedman over the 26 selectors that ran on every dataset: chi2 = 99.0, p = 9.1e-11
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+HSIC Lasso         14  77.59  +1.52   6.8  11.91  5/0/9    1.000   0.241
+CMIM               14  77.57  +1.51   7.3   7.84  6/0/8    1.000   0.296
+LassoNet           14  77.19  +1.13   7.5  14.38  5/1/8    1.000   0.217
+JMI                14  76.51  +0.45  11.7   6.91  7/0/7    1.000   0.903
+JM-pooled          14  76.23  +0.16   9.4  16.40  5/1/8    1.000   0.626
+FCBF               14  76.08  +0.02  11.0  12.13  8/0/6    1.000   0.952
+DUEL-F             14  76.06  +0.00  10.1  13.26  0/14/0        -
+NCFS               14  75.89  -0.17  10.4  10.79  5/0/9    1.000   0.903
+DUEL-H             14  75.88  -0.19  11.0  13.26  5/9/0    0.862   0.043
+UWDFS              14  75.77  -0.29  12.0   9.78  9/0/5    1.000   0.670
+RF importance      14  75.53  -0.53  12.7  16.85  9/0/5    1.000   0.542
+JM-class           11  75.24  -0.28     -      -  8/0/3    1.000   0.638
+mRMR               14  75.02  -1.04  11.3  19.61  8/1/5    1.000   0.808
+trace-SFS          14  74.96  -1.11  13.6  11.91 11/0/3    1.000   0.058
+CSFS               14  74.88  -1.18  14.0  15.73 11/1/2    1.000   0.087
+Soft-CSFS          14  74.62  -1.44  15.1  13.71 11/0/3    0.939   0.049
+WDFS               14  74.59  -1.48  14.8  16.73  9/0/5    1.000   0.358
+OLS (FastCan)      14  74.27  -1.79  14.9  15.28 12/0/2    0.309   0.013
+Wrapper (L1 1-NN)  14  74.10  -1.96  15.0  11.69  8/0/6    1.000   0.119
+MultiSURF          14  74.07  -1.99  14.5  16.19  8/0/6    1.000   0.391
+STG                14  73.91  -2.15  15.1  15.28 10/0/4    1.000   0.078
+FAST               14  72.31  -3.75  18.2  17.97 10/0/4    0.365   0.017
+L1 logistic        14  71.96  -4.10  13.6  30.75  8/0/6    1.000   0.241
+ReliefF            14  71.73  -4.33  18.9  20.00 10/0/4    0.515   0.025
+Fisher score       14  71.00  -5.07  19.3  20.70 12/0/2    0.126   0.005
+CAT score          14  69.82  -6.25  19.4  21.35 11/1/2    0.076   0.003
+Random ranking     14  65.70 -10.36  23.5  29.20 13/0/1    0.006   0.000
+
+   mean number of features kept: HSIC Lasso 88, CMIM 99, LassoNet 96, JMI 98, JM-pooled 74, FCBF 61
+
+2.4 LDA
+Friedman over the 26 selectors that ran on every dataset: chi2 = 106.0, p = 6e-12
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+DUEL-H             14  87.27  +0.04   5.4   2.75  2/10/2    1.000   0.893
+DUEL-F             14  87.23  +0.00   5.6   2.98  0/14/0        -
+JM-pooled          14  86.82  -0.40   7.1   4.62  9/1/4    0.532   0.153
+LassoNet           14  86.52  -0.71   8.1   4.21  9/1/4    0.406   0.068
+CMIM               14  86.21  -1.01   8.6   5.96  9/0/5    0.453   0.091
+Soft-CSFS          14  86.18  -1.05  10.3   5.49 10/1/3    0.162   0.020
+NCFS               14  86.16  -1.07   9.6   7.02  7/2/5    0.532   0.133
+HSIC Lasso         14  85.98  -1.25  12.0   5.11 10/1/3    0.207   0.030
+JM-class           11  85.89  -0.40     -      -  5/1/5    1.000   0.898
+CSFS               14  85.85  -1.38  11.5   9.57 10/1/3    0.085   0.009
+mRMR               14  85.64  -1.59  12.2   6.32 11/1/2    0.085   0.009
+RF importance      14  85.35  -1.88  14.5   4.40 12/1/1    0.056   0.005
+MultiSURF          14  85.33  -1.90  14.9   6.78 11/2/1    0.048   0.003
+trace-SFS          14  85.15  -2.08  13.4  11.49 11/2/1    0.056   0.004
+UWDFS              14  85.14  -2.09  14.1   8.00 12/0/2    0.039   0.002
+STG                14  85.09  -2.14  15.2   7.30 12/0/2    0.032   0.002
+JMI                14  85.02  -2.21  15.9   6.60 13/0/1    0.024   0.001
+WDFS               14  84.86  -2.37  16.0   8.42 13/1/0    0.006   0.000
+OLS (FastCan)      14  84.71  -2.52  14.6  11.23 11/2/1    0.048   0.003
+CAT score          14  84.61  -2.62  17.2   8.42 12/0/2    0.032   0.002
+Wrapper (L1 1-NN)  14  83.96  -3.27  17.2  10.59 12/1/1    0.008   0.000
+FAST               14  83.86  -3.37  18.3  11.28 12/1/1    0.008   0.000
+FCBF               14  83.85  -3.38  17.4  10.83 14/0/0    0.003   0.000
+ReliefF            14  83.85  -3.38  16.8  16.39 13/0/1    0.056   0.004
+L1 logistic        14  83.75  -3.48  15.0  16.40 12/0/2    0.074   0.007
+Fisher score       14  83.38  -3.85  18.6  20.00 12/0/2    0.013   0.001
+Random ranking     14  81.86  -5.37  21.4  15.86 14/0/0    0.003   0.000
+
+   mean number of features kept: DUEL-H 118, DUEL-F 118, JM-pooled 116, LassoNet 113, CMIM 115, Soft-CSFS 107
+
+3. DUEL-F's RANKING under each classifier, at the size that the classifier chooses (B1), per dataset
+   dataset         C       L1 1-NN  nearest clas   naive Bayes           LDA   best
+   GISETTE         2    96.22 (120)    88.28 (115)    93.14 (120)    96.86 (120)   LDA
+   Prostate-GE     2    91.76 ( 95)    93.73 ( 70)    90.20 ( 38)    92.16 (120)   nearest class mean
+   SMK-CAN-187     2    62.34 (117)    66.81 ( 75)    65.96 ( 76)    68.51 (120)   LDA
+   CLL-SUB-111     3    68.07 (108)    77.54 (102)    63.51 ( 26)    76.49 (120)   nearest class mean
+   GLA-BRA-180     4    67.03 (105)    69.01 (117)    64.62 (113)    69.67 (120)   LDA
+   warpPIE10P     10    98.00 (110)    89.45 (112)    92.91 ( 83)    99.45 (117)   LDA
+   Carcinom       11    91.91 (100)    93.93 (107)    65.62 ( 27)    93.48 (105)   nearest class mean
+   Yale           15    68.00 ( 93)    66.22 (110)    44.67 ( 66)    75.56 (120)   LDA
+   COIL20         20    99.78 (102)    91.56 ( 77)    93.86 ( 83)    96.47 (120)   L1 1-NN
+   ORL            40    91.40 (119)    86.50 (116)    74.30 (107)    95.30 (120)   LDA
+   Outex-TC13     68    82.84 (112)    81.03 (113)    69.71 ( 42)    86.08 (116)   LDA
+   NewBarkTex      6    82.03 (112)    81.13 ( 84)    81.90 ( 78)    85.29 (115)   LDA
+   STex          476    90.61 (104)    83.74 ( 75)    79.83 ( 55)    93.26 (118)   LDA
+   ALOT          250    97.39 (117)    79.48 (103)    84.66 (106)    92.62 (118)   L1 1-NN
+   mean                 84.81 (108)    82.03 ( 98)    76.06 ( 73)    87.23 (118)
+   best classifier, number of datasets: L1 1-NN 2, nearest class mean 3, naive Bayes 0, LDA 9   (features kept in brackets)
+
+   nearest class mean minus L1 1-NN on DUEL-F's ranking: -2.78 points; higher / tied / lower on 5/0/9 datasets; Wilcoxon p = 0.296
+   naive Bayes minus L1 1-NN on DUEL-F's ranking: -8.75 points; higher / tied / lower on 1/0/13 datasets; Wilcoxon p = 0.001
+   LDA minus L1 1-NN on DUEL-F's ranking: +2.42 points; higher / tied / lower on 12/0/2 datasets; Wilcoxon p = 0.042
+
+4. CHOICE OF THE CLASSIFIER BY CROSS-VALIDATION: for each ranking and run, the classifier with the highest
+   cross-validated accuracy at its own B1 size (a tie goes to the first one listed); TEST accuracy of that classifier.
+
+4.1 choice among: L1 1-NN or LDA
+Friedman over the 26 selectors that ran on every dataset: chi2 = 98.7, p = 1e-10
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+DUEL-H             14  87.21  +0.04   5.8   6.67  2/10/2    1.000   0.917
+DUEL-F             14  87.17  +0.00   6.0   6.67  0/14/0        -
+JM-pooled          14  86.94  -0.23   7.2   5.93  7/3/4    1.000   0.391
+LassoNet           14  86.75  -0.42   8.9   5.26  8/1/5    1.000   0.358
+Soft-CSFS          14  86.39  -0.78  10.1   6.81  9/0/5    0.863   0.173
+CMIM               14  86.36  -0.81   8.9   7.23  8/2/4    0.728   0.104
+RF importance      14  86.30  -0.87  11.7   5.49 11/1/2    0.580   0.058
+CSFS               14  86.18  -0.99  11.7   9.57  9/2/3    0.580   0.058
+NCFS               14  86.09  -1.08  12.1   8.94  8/3/3    0.728   0.104
+HSIC Lasso         14  86.07  -1.10  13.0   5.26  9/1/4    0.628   0.078
+mRMR               14  86.03  -1.13  12.6   5.96 11/1/2    0.172   0.011
+JM-class           11  85.78  -0.00     -      -  6/0/5    1.000   0.966
+UWDFS              14  85.74  -1.43  12.5   8.00 11/0/3    0.414   0.030
+WDFS               14  85.67  -1.50  15.0   7.02 14/0/0    0.003   0.000
+trace-SFS          14  85.65  -1.52  12.2  11.49 10/2/2    0.459   0.035
+STG                14  85.51  -1.66  16.0   7.47 11/0/3    0.459   0.035
+JMI                14  85.50  -1.67  15.2   7.66 11/1/2    0.172   0.011
+MultiSURF          14  85.39  -1.78  15.4   8.09 11/2/1    0.058   0.003
+CAT score          14  85.25  -1.92  16.6   9.67 13/0/1    0.018   0.001
+OLS (FastCan)      14  85.08  -2.08  14.0   9.47 11/2/1    0.058   0.003
+FAST               14  84.59  -2.58  17.9  11.23 12/1/1    0.013   0.001
+ReliefF            14  84.48  -2.69  18.4  10.18 14/0/0    0.003   0.000
+L1 logistic        14  84.30  -2.86  14.8  15.55 11/1/2    0.461   0.042
+FCBF               14  84.26  -2.91  16.6   8.42 12/2/0    0.029   0.001
+Fisher score       14  83.74  -3.43  18.4  20.35 13/0/1    0.008   0.000
+Wrapper (L1 1-NN)  14  82.64  -4.53  19.0  16.08 12/0/2    0.068   0.004
+Random ranking     14  82.22  -4.95  21.0  16.98 14/0/0    0.003   0.000
+
+   DUEL-F's ranking: with the choice 87.17, with the L1 1-NN alone 84.81 (+2.36; higher / tied / lower on 11/3/0 datasets; Wilcoxon p = 0.003); best classifier known in advance: 87.81
+   classifier chosen on the 62 runs: L1 1-NN 23, LDA 39
+   per dataset (choice | L1 1-NN alone): GISETTE:96.9|96.2  Prostate-:91.8|91.8  SMK-CAN-1:68.5|62.3  CLL-SUB-1:69.1|68.1  GLA-BRA-1:69.2|67.0  warpPIE10:99.6|98.0  Carcinom:92.6|91.9  Yale:75.6|68.0  COIL20:99.8|99.8  ORL:95.3|91.4  Outex-TC1:86.1|82.8  NewBarkTe:85.3|82.0  STex:93.3|90.6  ALOT:97.4|97.4
+
+4.2 choice among: L1 1-NN, LDA, nearest class mean or naive Bayes
+Friedman over the 26 selectors that ran on every dataset: chi2 = 93.9, p = 6.6e-10
+selector            n   mean   diff  rank  worst    W/T/L  p Holm   p raw
+DUEL-H             14  87.20  +0.03   5.7   6.67  2/10/2    1.000   0.917
+DUEL-F             14  87.17  +0.00   5.7   6.67  0/14/0        -
+JM-pooled          14  86.94  -0.23   7.0   5.93  7/3/4    1.000   0.391
+LassoNet           14  86.49  -0.67   9.7   6.67  8/3/3    0.397   0.078
+Soft-CSFS          14  86.37  -0.79  10.0   6.81  9/0/5    0.690   0.173
+HSIC Lasso         14  86.09  -1.08  13.6   5.61  9/3/2    0.397   0.033
+CMIM               14  86.07  -1.10   9.2   5.96  8/2/4    0.397   0.042
+NCFS               14  86.07  -1.10  12.4   8.94  9/2/3    0.397   0.058
+CSFS               14  86.05  -1.12  11.5   9.57  9/2/3    0.397   0.049
+RF importance      14  85.99  -1.18  12.6   6.32 11/1/2    0.188   0.013
+mRMR               14  85.94  -1.23  12.7   7.02 13/1/0    0.006   0.000
+JM-class           11  85.78  -0.00     -      -  6/0/5    1.000   0.966
+MultiSURF          14  85.60  -1.57  14.6   6.32 11/2/1    0.024   0.001
+trace-SFS          14  85.50  -1.66  12.1  11.49 10/2/2    0.397   0.035
+STG                14  85.43  -1.74  16.1   7.47 11/0/3    0.397   0.035
+WDFS               14  85.37  -1.80  15.5   8.51 14/0/0    0.003   0.000
+UWDFS              14  85.37  -1.80  13.5   8.51 11/0/3    0.216   0.017
+JMI                14  85.36  -1.81  14.8   9.12 12/0/2    0.079   0.005
+CAT score          14  85.13  -2.04  16.5  11.21 13/0/1    0.019   0.001
+OLS (FastCan)      14  85.08  -2.08  13.7   9.47 11/2/1    0.052   0.003
+ReliefF            14  84.47  -2.70  18.1  10.18 13/0/1    0.019   0.001
+L1 logistic        14  84.40  -2.77  14.6  15.55 11/1/2    0.397   0.042
+FCBF               14  84.35  -2.82  16.1  10.18 12/2/0    0.027   0.001
+FAST               14  84.11  -3.06  18.1  15.79 12/1/1    0.014   0.001
+Fisher score       14  83.97  -3.20  17.5  18.60 12/0/2    0.024   0.001
+Wrapper (L1 1-NN)  14  82.64  -4.53  18.7  16.47 12/0/2    0.064   0.004
+Random ranking     14  82.15  -5.02  21.1  16.98 14/0/0    0.003   0.000
+
+   DUEL-F's ranking: with the choice 87.17, with the L1 1-NN alone 84.81 (+2.36; higher / tied / lower on 11/3/0 datasets; Wilcoxon p = 0.003); best classifier known in advance: 88.03
+   classifier chosen on the 62 runs: L1 1-NN 23, LDA 38, nearest class mean 1, naive Bayes 0
+   per dataset (choice | L1 1-NN alone): GISETTE:96.9|96.2  Prostate-:91.8|91.8  SMK-CAN-1:68.5|62.3  CLL-SUB-1:69.1|68.1  GLA-BRA-1:69.2|67.0  warpPIE10:99.6|98.0  Carcinom:92.6|91.9  Yale:75.6|68.0  COIL20:99.8|99.8  ORL:95.3|91.4  Outex-TC1:86.1|82.8  NewBarkTe:85.3|82.0  STex:93.3|90.6  ALOT:97.4|97.4
+
+5. EACH RANKING under the four classifiers, each at the size it chooses (B1): mean over the datasets, and its place among
+   the rankings that ran on every dataset (1 = highest mean). Sorted by the L1 1-NN column.
+   ranking                      L1 1-NN      nearest clas       naive Bayes               LDA   LDA minus L1 1-NN
+   DUEL-H                  84.92 ( 1)        81.92 ( 2)        75.88 ( 9)        87.27 ( 1)      +2.35
+   LassoNet                84.86 ( 2)        80.57 ( 4)        77.19 ( 3)        86.52 ( 4)      +1.67
+   DUEL-F                  84.81 ( 3)        82.03 ( 1)        76.06 ( 7)        87.23 ( 2)      +2.42
+   NCFS                    84.74 ( 4)        80.07 ( 5)        75.89 ( 8)        86.16 ( 7)      +1.42
+   JM-pooled               84.70 ( 5)        81.62 ( 3)        76.23 ( 5)        86.82 ( 3)      +2.13
+   RF importance           83.92 ( 6)        78.27 (12)        75.53 (11)        85.35 (11)      +1.43
+   HSIC Lasso              83.82 ( 7)        79.82 ( 6)        77.59 ( 1)        85.98 ( 8)      +2.16
+   mRMR                    83.56 ( 8)        78.49 (10)        75.02 (12)        85.64 (10)      +2.07
+   JMI                     83.34 ( 9)        77.96 (13)        76.51 ( 4)        85.02 (16)      +1.68
+   MultiSURF               83.30 (10)        76.64 (19)        74.07 (19)        85.33 (12)      +2.03
+   CMIM                    82.75 (11)        79.20 ( 8)        77.57 ( 2)        86.21 ( 5)      +3.47
+   FAST                    82.41 (12)        74.77 (23)        72.31 (21)        83.86 (21)      +1.45
+   CSFS                    82.29 (13)        78.56 ( 9)        74.88 (14)        85.85 ( 9)      +3.56
+   trace-SFS               82.28 (14)        77.78 (14)        74.96 (13)        85.15 (13)      +2.87
+   Wrapper (L1 1-NN)       82.20 (15)        76.31 (20)        74.10 (18)        83.96 (20)      +1.77
+   FCBF                    82.18 (16)        79.49 ( 7)        76.08 ( 6)        83.85 (22)      +1.67
+   CAT score               82.04 (17)        77.53 (16)        69.82 (25)        84.61 (19)      +2.57
+   WDFS                    81.94 (18)        75.43 (22)        74.59 (16)        84.86 (17)      +2.92
+   ReliefF                 81.77 (19)        73.35 (25)        71.73 (23)        83.85 (23)      +2.08
+   UWDFS                   81.75 (20)        77.00 (18)        75.77 (10)        85.14 (14)      +3.39
+   STG                     81.65 (21)        76.07 (21)        73.91 (20)        85.09 (15)      +3.44
+   Fisher score            81.57 (22)        74.53 (24)        71.00 (24)        83.38 (25)      +1.81
+   Soft-CSFS               81.54 (23)        78.48 (11)        74.62 (15)        86.18 ( 6)      +4.64
+   OLS (FastCan)           81.53 (24)        77.20 (17)        74.27 (17)        84.71 (18)      +3.18
+   L1 logistic             81.10 (25)        77.65 (15)        71.96 (22)        83.75 (24)      +2.64
+   Random ranking          76.19 (26)        71.13 (26)        65.70 (26)        81.86 (26)      +5.67
+   (places among 26 rankings)

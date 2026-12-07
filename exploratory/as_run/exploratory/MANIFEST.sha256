@@ -55,13 +55,56 @@ c9268c586c18b86ea7ffe2bca53a2265efa09bb2a0d0dc24cc679f5839aaa1e3  thesis_hb/data
 e8809a943cd95dc78499ac0d1919b26c00977306f37caca52be241d4c0dbb80e  thesis_hb/data/TC13_thesis.npz
 80831e8eb61375a6b913a596758047df4084cbec3367204be25bc56700a91e83  thesis_hb/data/USP_thesis.npz
 
-# Part C reduced to DUEL only at the user's request, 2026-11-19 22:08 CET (PLAN.md, Record); nothing had run on the thesis bundles.
+# Part C reduced to DUEL only at the authors' request, 2026-11-19 22:08 CET (PLAN.md, Record); nothing had run on the thesis bundles.
 c9bc4e94459c037a96f09055b70e49a8454fa57cc9ef21e9d5c6f76c10b92af1  PLAN.md
 52aa0bdec4b2a0285faecf6421ab24dd8891a70dc4d515a5199102a5da09c79b  thesis_bank/run_thesis.py
 4ca0a1488fa56879e8bd213758acb3caf12789f93fa752c43e1cef86306c4617  thesis_bank/duel_vs_thesis.py
 
-# SFS / CSFS on the thesis bundles at the user's request, 2026-11-19 22:21 CET (PLAN.md, Record).
+# SFS / CSFS on the thesis bundles at the authors' request, 2026-11-19 22:21 CET (PLAN.md, Record).
 aa385289d96e874ffbae352c8074a58d5907b53130ff8abff10f8b423c06696a  PLAN.md
 cfac3f5d9530ec5b23f6fb732efd1168ea6bf7ed4cce55bc7addf0db13f6c4fa  thesis_bank/run_sfs_csfs.sh
 0f8da2d539657c6aaec8859832d7cb83904d20d9d7614d109ccc99fd7dfea32e  thesis_bank/check_thesis_selection.py
 28666f13d4b9b12b03d45b279252bbc2d8a08f5da58376f8326f62b4678466fe  thesis_bank/duel_vs_thesis.py
+# 2026-11-27: the classifier study (PLAN.md, Record entry of 15:55 CET); sha256 at the time of the first held-back computation
+caa85522a1fb4347638e3f08b6cdd71ba32a5d378496e956f7799e40de786d69  PLAN.md
+cba402f5934345f751376789c92111d516fa773bbfb9dfea3e17992af3e82d54  classifiers/clf.py
+c1eb740b99501d738df70c54b3c33f25367ab963996171374ae4f2cd1307d678  classifiers/run_clf.py
+01500b5cb41722b11680ddc4a8755ed4320b150d8e1104d512b3c712fd20afaa  classifiers/guard.py
+763588f8e4a34ff0b7b54e2b9ec3086988eb8b9385984a58af4ead76c1399cf3  classifiers/test_clf.py
+a4535c70e56ed93f3df0a41fcbdb094c7da0eba13d78a45e1805a59afa2ddf08  classifiers/check_lda.py
+f4a9839c78ecf8f9142bc140b98dbae0f47442d21844eea002ac8329fabdfa3e  classifiers/run_all_clf.sh
+# guard.py after the change of 16:10 (waits, never stops while hot)
+3a67115b084699f2cc32fce78d40159879c3050f23c82c11e63313563ff6684c  classifiers/guard.py
+# scripts of the scikit-learn pass and of the tables, before their first run
+c3ed864fcca43362c4cd5f4bf1b85547faf062eb84fdc7a946f8626a81b11276  classifiers/sk_readouts.py
+f2654ccfdd2d7907b5588f6d07f7bfe8e7ae9d3410198a3aec49e31e98d7bc26  classifiers/run_all_sk.sh
+43d4fae9341d391f4610665e40e0d385670e2ecc914997cb5c0d667c66eeced4  classifiers/board_clf.py
+# 2026-11-27 16:34: the check about ties (PLAN.md, Record)
+559c22ed6e1206bfc3bdbf3499c0e8fbcdf59c80d2c8e8e832c6e60fddc5c035  PLAN.md
+895190db42615f3ea53f9c01b537b25004c91696af5b4a548652e4f2e54595ef  classifiers/check_lda.py
+835967ae5a813712170e27fa4d7a371ffc42b484c813776782eefe255b9559a5  classifiers/explain_lda.py
+95e0227407cac3f1b47fa9aa1bed3bd3784b7e4a57b5236a92d70d59bd3fc805  classifiers/convex.py
+97649393e26ef9cd067dff865b55a45acf5a76bb6674af86992e44c772f642b8  classifiers/test_convex.py
+07ce0760122eb32ecf2c1702f532f2f81936048ed95b4b11ba23e49d4355b2b6  classifiers/board_dev.py
+9dc6841bb15048d03ee70c924e52ae71a5155c17520b8076b4c6f282086e1fd6  classifiers/board_sk.py
+# 2026-11-27 18:01: GPU part (PLAN.md, Record)
+722ed8f167a8d835c3dd1413dacd73f29fb2addf8d0a4b2f0e3d6272f86113e7  PLAN.md
+4686de9618d754ee706c16ebc55b7f9c0fe51b94ed911915ff52f70f143de6f6  classifiers/convex.py
+5ff3400fd3817e6636466e9625119e46d21a45334ce4f7c770164530ec26e171  classifiers/run_convex.py
+5dd960b9e13078dabe72f2a219c712f1fe41cdbbcf0e061b9b7dadeb0012d93b  classifiers/run_all_gpu.sh
+f1ceebf8052b289f826bd5dcab6ea6b5e120182a07e926a699df3b5ec0fb6167  classifiers/board_clf.py
+# 2026-11-27 18:09: faster GPU solver (PLAN.md, Record)
+4b69cd5063b7745ed836a1a3ff7f4a24c58fd4d163832f78f4dee4aed1850214  PLAN.md
+c019287d0385f115cea6281730c3d91e32ae6888027be417600784d503e91945  classifiers/convex.py
+c64002f5a6655dbb6e430cbe60e68dafaf4135fe8016df8cd5902c88ba5c0734  classifiers/run_convex.py
+# 2026-11-27 18:59: end of the classifier study (tables and report)
+e33ceb25ab1936688a039094a3cabb0882e8269f44c42558704b3843191b5828  PLAN.md
+17db419938b1ca839239fc549b3eec12ca597f0aa08e992a2abc9967ea2307f2  classifiers/BOARD_CLF.txt
+f013ade0369fc4a7721d0dc30bdc5a5654b31c44cb437f21717d8fa99622f7e0  classifiers/BOARD_SK.txt
+36be8c471e3436034443e1065148adc963680392674837087e2d044339f48933  classifiers/BOARD_DEV.txt
+df1133ecdb801bad24e2d2c6c255d223e8c9f5dffae4564242ef78d6633a4c68  classifiers/REPORT_2026-11-27.md
+9697ffdc3bbcc4789fbf09caf2d229997751bd70810228970f60723452317b80  classifiers/board_sk.py
+07ce0760122eb32ecf2c1702f532f2f81936048ed95b4b11ba23e49d4355b2b6  classifiers/board_dev.py
+f1ceebf8052b289f826bd5dcab6ea6b5e120182a07e926a699df3b5ec0fb6167  classifiers/board_clf.py
+# 2026-12-07: one phrase of the docstring of classifiers/run_convex.py reworded for the public repository; the code is unchanged (before: c64002f5a665...)
+e223d32a526004f4d15850547b7d1cdbf560aaf39d3e69a50fd43faf1cfffe6c  classifiers/run_convex.py

@@ -1,0 +1,46 @@
+filter l1: {'n': 14, 'duel': 79.6673, 'jm': 79.7224, 'jm_diff': 0.0551, 'jm_p': 0.6698, 'best': 'jmi', 'best_mean': 77.935, 'lead': 1.7323, 'place': 2, 'n_full': 18, 'below': 17, 'above': 0, 'not_below': ['jm_pool'], 'p_max_below': 0.0215, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 116.3, p 7.9e-17, k 18'}
+filter l2: {'n': 14, 'duel': 78.7275, 'jm': 78.7452, 'jm_diff': 0.0178, 'jm_p': 0.6257, 'best': 'jmi', 'best_mean': 77.1769, 'lead': 1.5506, 'place': 2, 'n_full': 18, 'below': 16, 'above': 0, 'not_below': ['jm_pool', 'jmi'], 'p_max_below': 0.0077, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 104.2, p 1.5e-14, k 18'}
+filter knn5: {'n': 14, 'duel': 79.5034, 'jm': 79.408, 'jm_diff': -0.0953, 'jm_p': 0.4263, 'best': 'jmi', 'best_mean': 77.5219, 'lead': 1.9814, 'place': 1, 'n_full': 18, 'below': 17, 'above': 0, 'not_below': ['jm_pool'], 'p_max_below': 0.0134, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 103.2, p 2.3e-14, k 18'}
+filter ncm: {'n': 14, 'duel': 75.6331, 'jm': 75.9146, 'jm_diff': 0.2815, 'jm_p': 0.2676, 'best': 'mrmr', 'best_mean': 72.3252, 'lead': 3.3079, 'place': 2, 'n_full': 18, 'below': 17, 'above': 0, 'not_below': ['jm_pool'], 'p_max_below': 0.0146, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 106.2, p 6.4e-15, k 18'}
+filter gnb: {'n': 14, 'duel': 72.4314, 'jm': 72.6244, 'jm_diff': 0.193, 'jm_p': 1.0, 'best': 'jmi', 'best_mean': 72.2492, 'lead': 0.1822, 'place': 2, 'n_full': 18, 'below': 7, 'above': 0, 'not_below': ['jm_pool', 'jm_class', 'jmi', 'mrmr', 'cmim', 'hsic', 'rf', 'uwdfs', 'wdfs', 'multisurf', 'l1lr'], 'p_max_below': 0.0366, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 87.3, p 1.9e-11, k 18'}
+filter lda: {'n': 14, 'duel': 79.3291, 'jm': 79.4297, 'jm_diff': 0.1006, 'jm_p': 0.7148, 'best': 'csfs', 'best_mean': 76.4908, 'lead': 2.8383, 'place': 2, 'n_full': 18, 'below': 16, 'above': 0, 'not_below': ['jm_pool', 'jm_class'], 'p_max_below': 0.011, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 92.3, p 2.3e-12, k 18'}
+filter lr: {'n': 14, 'duel': 79.4938, 'jm': 79.5375, 'jm_diff': 0.0437, 'jm_p': 0.7148, 'best': 'jmi', 'best_mean': 76.962, 'lead': 2.5318, 'place': 2, 'n_full': 18, 'below': 16, 'above': 0, 'not_below': ['jm_pool', 'jm_class'], 'p_max_below': 0.0186, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 89.5, p 7.4e-12, k 18'}
+filter lsvm: {'n': 14, 'duel': 77.4832, 'jm': 77.3872, 'jm_diff': -0.096, 'jm_p': 1.0, 'best': 'trace', 'best_mean': 74.9634, 'lead': 2.5198, 'place': 1, 'n_full': 18, 'below': 14, 'above': 0, 'not_below': ['jm_pool', 'jm_class', 'csfs', 'trace'], 'p_max_below': 0.0262, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 100.6, p 6.8e-14, k 18'}
+filter rbf: {'n': 12, 'duel': 78.9804, 'jm': 78.8808, 'jm_diff': -0.0997, 'jm_p': 0.6221, 'best': 'mrmr', 'best_mean': 77.0524, 'lead': 1.928, 'place': 1, 'n_full': 18, 'below': 4, 'above': 0, 'not_below': ['jm_pool', 'jm_class', 'jmi', 'mrmr', 'cmim', 'ncfs', 'csfs', 'hsic', 'rf', 'uwdfs', 'wdfs', 'multisurf', 'relieff', 'l1lr'], 'p_max_below': 0.0391, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 68.8, p 3.5e-08, k 18'}
+filter rf: {'n': 12, 'duel': 79.966, 'jm': 80.3033, 'jm_diff': 0.3373, 'jm_p': 0.2334, 'best': 'jmi', 'best_mean': 78.3973, 'lead': 1.5688, 'place': 2, 'n_full': 18, 'below': 16, 'above': 0, 'not_below': ['jm_pool', 'jm_class'], 'p_max_below': 0.0479, 'first_two': ['duel_f', 'jm_pool'], 'friedman': 'chi2 82.4, p 1.4e-10, k 18'}
+[tab_c_filters] 10 rows
+filters: DUEL-F and JM-pooled the first two under every classifier: True
+filters: largest |JM-pooled - DUEL-F|: 0.3373
+filters: smallest Holm p of JM-pooled against DUEL-F: 0.2334
+filters: lead range without naive Bayes: (1.5506, 3.3079)
+filters: below range: (4, 17)
+filters: filters significantly above DUEL-F, all classifiers: 0
+filters: RF importance minus DUEL-F under the random forest: -4.1406
+hybrid l1: {'duel_h': 84.9233, 'duel_f': 84.8135, 'jm': 84.6951, 'k_h': 108.081, 'k_f': 108.1429, 'best': 'ncfs', 'best_mean': 84.7379, 'place_h': 1, 'place_f': 2, 'n_full': 22, 'above_f': ['duel_h'], 'below': 8, 'above': 0, 'p_duel_f': 0.7532, 'p_max_below': 0.0458, 'best_p': 0.4824, 'friedman': 'chi2 80.7, p 6.2e-09, k 22'}
+hybrid ncm: {'duel_h': 81.9209, 'duel_f': 82.029, 'jm': 81.6176, 'k_h': 96.8619, 'k_f': 98.2143, 'best': 'ncfs', 'best_mean': 80.0732, 'place_h': 2, 'place_f': 1, 'n_full': 22, 'above_f': [], 'below': 19, 'above': 0, 'p_duel_f': 0.4977, 'p_max_below': 0.043, 'best_p': 0.0342, 'friedman': 'chi2 109.1, p 6.8e-14, k 22'}
+hybrid gnb: {'duel_h': 75.8765, 'duel_f': 76.0626, 'jm': 76.227, 'k_h': 71.381, 'k_f': 72.9, 'best': 'hsic', 'best_mean': 77.5871, 'place_h': 8, 'place_f': 6, 'n_full': 22, 'above_f': ['hsic', 'cmim', 'jmi', 'jm_pool', 'fcbf'], 'below': 0, 'above': 0, 'p_duel_f': 0.7761, 'p_max_below': nan, 'best_p': 1.0, 'friedman': 'chi2 65.2, p 2.0e-06, k 22'}
+hybrid lda: {'duel_h': 87.2715, 'duel_f': 87.2293, 'jm': 86.8244, 'k_h': 117.5333, 'k_f': 117.8048, 'best': 'cmim', 'best_mean': 86.2147, 'place_h': 1, 'place_f': 2, 'n_full': 22, 'above_f': ['duel_h'], 'below': 13, 'above': 0, 'p_duel_f': 1.0, 'p_max_below': 0.0447, 'best_p': 0.3221, 'friedman': 'chi2 83.8, p 1.8e-09, k 22'}
+[tab_c_hybrids] 4 rows
+hybrids: rankings above DUEL-F's under naive Bayes: ['HSIC Lasso', 'CMIM', 'JMI', 'JM-pooled', 'FCBF']
+LDA vs L1 1-NN on DUEL-F's ranking, each at its B1 size: {'lda': 87.2293, 'l1': 84.8135, 'diff': 2.4158, 'W': 12, 'T': 0, 'L': 2, 'p': 0.0419, 'lower': ['COIL20 (96.47 against 99.78)', 'ALOT (92.62 against 97.39)']}
+LDA minus L1 1-NN, each registered ranking that ran everywhere at its own B1 size: {'n': 22, 'min': ('NCFS', 1.4181), 'max': ('Soft-CSFS', 4.6433), 'all_positive': True}
+LDA on DUEL-F's ranking: features kept (mean of the dataset means), runs keeping the whole list: {'kept': 117.8, 'whole': 55, 'runs': 62, 'K': [114, 120]}
+all features l1: {'n': 12, 'all': 78.5019, 'duel120': 83.5013, 'W': 11, 'T': 1, 'L': 0, 'p': 0.0005}
+all features ncm: {'n': 12, 'all': 72.9796, 'duel60': 81.1916, 'duel120': 81.8228, 'W': 11, 'T': 0, 'L': 1, 'p': 0.0034}
+all features gnb: {'n': 12, 'all': 64.5092, 'duel60': 73.3149, 'duel120': 72.7956, 'W': 10, 'T': 0, 'L': 2, 'p': 0.0269}
+all features rbf: {'n': 12, 'all': 79.8952, 'duel60': 83.1451, 'duel120': 84.0384, 'W': 10, 'T': 0, 'L': 2, 'p': 0.021}
+all features rf: {'n': 12, 'all': 83.0202, 'duel60': 83.7881, 'duel120': 84.2177, 'W': 8, 'T': 2, 'L': 2, 'p': 0.0537}
+all features lr: {'n': 12, 'all': 85.0302, 'duel60': 84.6593, 'duel120': 85.8578, 'W': 5, 'T': 4, 'L': 3, 'p': 0.375}
+all features lsvm: {'n': 12, 'all': 84.0886, 'duel60': 83.1155, 'duel120': 84.5062, 'W': 4, 'T': 1, 'L': 7, 'p': 0.8311}
+all features lda: {'n': 4, 'all': 93.3143, 'duel60': 90.3457, 'duel120': 91.7206, 'W': 0, 'T': 0, 'L': 4, 'p': 0.125, 'datasets': ['warpPIE10P', 'Yale', 'COIL20', 'ORL']}
+[tab_c_all] 8 rows
+development base (nine datasets): {'l1': 79.8519, 'ncm': 76.0528, 'gnb': 74.5123, 'lda': 78.8916}
+development var_b_g0 (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-1.3106, -6.9091, 'tox171', 8), 'ncm': (-1.9306, -7.1818, 'tox171', 9), 'gnb': (-1.6655, -4.0, 'tox171', 8), 'lda': (-0.178, -1.3333, 'lung', 3)}
+development var_b_g25 (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-0.8423, -5.0909, 'tox171', 6), 'ncm': (-0.4099, -1.1147, 'KTH', 8), 'gnb': (-0.6576, -1.8182, 'tox171', 6), 'lda': (-0.06, -0.9281, 'KTH', 3)}
+development var_b_g75 (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-0.2132, -0.8168, 'isolet', 4), 'ncm': (-0.1337, -1.0909, 'tox171', 3), 'gnb': (0.2684, -0.6533, 'mfeat', 2), 'lda': (-0.1422, -0.7068, 'har', 6)}
+development var_b_glw (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-0.4229, -1.2286, 'har', 7), 'ncm': (-0.7828, -2.8889, 'har', 7), 'gnb': (-0.8093, -2.3049, 'isolet', 6), 'lda': (0.2355, -0.3569, 'KTH', 3)}
+development var_b_nosat (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-4.5088, -8.6551, 'isolet', 8), 'ncm': (-4.9307, -8.6381, 'KATHER', 8), 'gnb': (-7.6106, -19.451, 'lung', 8), 'lda': (-4.5733, -10.2008, 'KATHER', 8)}
+development var_b_jm (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-0.0066, -0.4191, 'isolet', 4), 'ncm': (0.0099, -0.9066, 'isolet', 2), 'gnb': (-0.2429, -2.4204, 'isolet', 3), 'lda': (-0.0555, -0.851, 'isolet', 3)}
+development var_b_cls (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (-0.3957, -0.9207, 'KTH', 6), 'ncm': (-0.5415, -1.5552, 'USP', 5), 'gnb': (-0.7455, -3.1986, 'isolet', 6), 'lda': (-0.6104, -1.9895, 'USP', 4)}
+development var_b_nu0 (mean, worst, worst dataset, datasets lower by more than 0.1): {'l1': (0.0294, -0.2651, 'isolet', 1), 'ncm': (-0.0776, -0.5455, 'tox171', 3), 'gnb': (0.122, -0.5518, 'KTH', 3), 'lda': (0.0712, -0.3207, 'isolet', 2)}
+[tab_c_dev] 9 rows
